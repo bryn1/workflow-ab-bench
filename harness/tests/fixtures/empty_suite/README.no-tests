@@ -1,0 +1,4 @@
+This suite dir is intentionally WITHOUT any test_*.py file: the runner must
+classify its pytest exit code 5 (no tests collected) as harness-error and
+retry once (N-F3). Keeping a note file here is what makes the empty dir
+survive git.
