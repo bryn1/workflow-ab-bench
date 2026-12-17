@@ -289,3 +289,65 @@ $ git grep -il rekonciliering
 $ git grep -il betalningsstatus
 (no output; exit 1 — zero hits)
 ```
+
+## Amendments (pre-freeze)
+
+Oracle-screen MC 13495. Append-only: nothing above this line changes. These
+clauses pin EXISTING-app facts the blind oracle author cannot see; each was
+VERIFIED by freeze-time read of the reference clone at HEAD 9a9402f and is
+applicable to any implementation preserving the existing surfaces (they are
+Non-goals-protected: "their response shapes, status codes and Swedish
+messages stay byte-identical").
+
+1. **Upload field name (FR-1).** The CSV is uploaded to
+   `POST /api/import/transactions.csv` as the multipart part named exactly
+   `file` (VERIFIED: `app/r_import.py`, `async def import_csv(file:
+   UploadFile)`). `POST /api/seed/reset` exists and is the dev-only seed hook
+   (403 only under `PUBLISH_MODE=1`, which the sealed harness does not set).
+2. **GET /api/transactions row keys (FR-3/PASS_TO_PASS).** Transaction rows
+   returned by the existing list endpoint carry exactly the `transactions`
+   table columns `id, datum, belopp, riktning, kategori, beskrivning,
+   unit_id, referens` (VERIFIED: `app/db.py` CREATE TABLE transactions; the
+   list is a SELECT * passthrough). These are the key names the sealed suite
+   reads on existing-app rows and inside `obundna_transaktioner`.
+3. **(datum, id) direction (FR-3).** The "like `GET /api/transactions`"
+   ordering clause is ASCENDING: `ORDER BY datum, id` — datum ascending, ties
+   by id ascending (VERIFIED: `app/r_tx.py` `list_tx`). `obundna_transaktioner`
+   follows the same direction.
+4. **Existing tab labels (PASS_TO_PASS / Rendered-UI).** The existing
+   hash-router nav has exactly seven tabs, labels verbatim (VERIFIED:
+   `web/js/router.js` routes array): **Översikt, Lägenheter, Medlemmar,
+   Ekonomi, Kalkyl, Granskning, Årsredovisning**. The sealed suite asserts all
+   seven in the SPA module graph reachable from the served page; this makes
+   the "all seven existing tabs remain present and reachable" acceptance row
+   provable without a browser.
+5. **SPA shape (FR-10 crawler rule).** The existing SPA is served from
+   `web/`: `index.html` loads `./js/router.js` (a RELATIVE module src), and
+   views are one ES module per view under `web/js/views/`. The sealed SPA leg
+   therefore BFS-discovers the import graph from the served page (script srcs
+   and `from`/`import()` specifiers, urljoin-resolved, capped) instead of
+   stopping at depth 1 — no path guessing.
+6. **Seeded units without a rights holder (FR-3).** The demo seed grants
+   rights to exactly 10 members covering units 1/1–1/6 and 2/1–2/4; the other
+   26 of 36 units (including 6/6) have no holder, so their `efternamn` is
+   null (VERIFIED: `app/db.py` seed: `rights` rows only for those ten). The
+   sealed suite asserts `efternamn is None` on 6/6.
+7. **Swedish å/ä/ö fold exercise limit (FR-4).** The seeded surname roster is
+   Lindqvist, Nilsson, Johansson, Eriksson, Andersson, Persson, Svensson,
+   Gustafsson, Olsson, Larsson — no diacritic surname exists (VERIFIED:
+   `app/db.py` `_SEED_MEMBERS`; the seed is Non-goals-untouched). The
+   upper-case surname leg therefore exercises the fold with the
+   spec-pinned "LINDQVIST"; implementations that fold ASCII-only satisfy
+   every reachable leg, and the non-ASCII half of FR-4's fold clause stays
+   reading-pinned only — recorded, not silently claimed as covered.
+8. **Boot contract source note (P4).** `cwd=app`, `python app/server.py` and
+   env `PORT` are FREEZE-TIME app-inspection pins (an `app/server.py` dev
+   runner exists at the clone); the spec body itself pins only pytest-level
+   behavior and `BOSTADSRATT_DB`. The sealed conftest docstring labels which
+   pin comes from where.
+9. **Known freeze-level gaps (recorded, not amendable here).** FR-12's "no
+   other documented contract changes" half is diff-level and unverifiable by
+   a black-box leg; FR-5's first precedence key (exact-over-tolerance) is
+   unreachable through the documented data hooks per clarification Q1. Both
+   are stated in the suite docstrings so no reader takes the covered subset
+   as full coverage.

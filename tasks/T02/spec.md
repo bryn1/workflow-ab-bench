@@ -142,9 +142,27 @@ Worked example (the deterministic arithmetic every fairness claim is checked aga
 2. `curl -s -X POST "$BASE/api/assignments/2026-W02/done/1"` → 200.
    `curl -s $BASE/api/fairness` → Alice load 0 (deviation -1.5), Bo load 3
    (deviation 1.5), mean 1.5, spread 3.0.
-3. `curl -s -X POST "$BASE/api/assign?week=2026-W03"` → only Diskmaskinen is due
-   (interval 1 week; Soptunnan interval 2 and Dammsuga interval 3 not yet elapsed);
-   projected loads Alice 0, Bo 3 → Diskmaskinen goes to Alice.
+3. `curl -s -X POST "$BASE/api/assign?week=2026-W03"` → all three chores are
+   due: Diskmaskinen (last done W02, weeks_since 1 >= interval 1) and Soptunnan
+   and Dammsuga, which have NO done record at all (FR-16 first branch; FROZEN
+   Q5: a chore never completed before is always due). Expected entries in
+   ascending chore_id:
+   `{"chore_id":1,"chore_name":"Diskmaskinen","weight":3,"member":"Bo","done":false}`,
+   `{"chore_id":2,"chore_name":"Soptunnan","weight":5,"member":"Alice","done":false}`,
+   `{"chore_id":3,"chore_name":"Dammsuga","weight":2,"member":"Alice","done":false}`.
+   <!-- Erratum 2026-12-17 (MC 13495), full derivation re-derived by hand and
+   machine-confirmed: this step previously read "only Diskmaskinen is due (…
+   Soptunnan interval 2 and Dammsuga interval 3 not yet elapsed)", which is
+   arithmetically impossible under FR-16 — an interval gates only from L, the
+   latest week the chore was marked DONE, and chores 2 and 3 have no done
+   record at all (ASSIGNED in W02 is not done; Q5 confirms the first branch).
+   Derivation: due set {Soptunnan(5), Diskmaskinen(3), Dammsuga(2)}; process
+   order weight desc (FR-17) = Soptunnan, Diskmaskinen, Dammsuga; projected
+   loads seeded from done history (FR-18, each done weight counted once):
+   Alice 0, Bo 3 (Diskmaskinen W02). Soptunnan -> Alice (0 < 3), Alice -> 5;
+   Diskmaskinen -> Bo (3 < 5), Bo -> 6; Dammsuga -> Alice (5 < 6), Alice -> 7.
+   Entries ascending chore_id as listed. ISO Mondays 2026-01-05 (W02) and
+   2026-01-12 (W03) give weeks_since = 1. -->
 4. `curl -s -X POST "$BASE/api/assign?week=2026-W02"` again with unchanged members
    and chores returns the step-1 rota with the same chore-to-member pairings, the
    step-2 entry carried as done=true and everything else not done.

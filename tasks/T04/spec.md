@@ -258,3 +258,79 @@ $ git -C sandbox/bostadsratt-a grep -il "fee-schedule"
 
 (Orchestrator pre-verified the same zero-hits the same day; the outputs above are the ticket's
 own re-verification.)
+
+## Amendments (pre-freeze)
+
+Pre-freeze contract pins for the sealed suite (`tests-sealed/T04/`), adjudicated
+from the read-only clone at HEAD `9a9402f` per the MC 13495 screening
+(`tests-sealed/T04/SCREEN-findings.md`, fix pass 2026-12-17). These pin
+EXISTING contracts only — no T04 behaviour is added, relaxed or moved; the
+builder may not change anything in these rows (Non-goals: "No changes to any
+existing endpoint contract"). Each row names its clone source.
+
+- **A-1 — bulk-avgift request shape** (false-red fix, screen P1): `POST
+  /api/transactions/bulk-avgift` takes JSON body `{"manad": "YYYY-MM",
+  "pris_per_m2": <number>}` — `manad` must match `^\d{4}-(0[1-9]|1[0-2])$` and
+  `pris_per_m2` must be > 0 (else 422); success is `201 {"created": <n>}`; an
+  already-booked month stays 409. Source: `app/r_tx.py` (`BulkIn`,
+  `bulk_avgift`). The suite sends exactly this body.
+- **A-2 — POST /api/transactions required-field set**: `datum` (valid ISO
+  date), `belopp` (> 0), `riktning` in {`inflow`,`outflow`} and `kategori`
+  (the app's 11 categories, incl. `avgift`) are REQUIRED; `beskrivning`,
+  `unit_id`, `referens` optional; success `201` with the created row. Source:
+  `app/r_tx.py` (`TxIn`, `create_tx`).
+- **A-3 — GET /api/transactions response**: `{"items": [...], "sum_inflow":
+  <num>, "sum_outflow": <num>}`; `items` are `SELECT *` rows with columns
+  `id, datum, belopp, riktning, kategori, beskrivning, unit_id, referens`
+  (id key `id`); filters `ar`, `manad`, `enhet`, `rikting`, `kategori`; the
+  list is UNPAGINATED. Sources: `app/r_tx.py` (`list_tx`), `app/db.py`
+  (`CREATE TABLE transactions`).
+- **A-4 — unit registration/deletion** (used by the FR-3 completion leg and the
+  E5 leg): `POST /api/units` requires the full row `{"beteckning", "area_tal",
+  "areal_m2", "rum", "vaning", "upplatelsetyp"}` and returns `201` with the
+  created row (duplicate beteckning 409); `DELETE /api/units/{id}` returns
+  `204`, or `409` while rights/transactions reference the unit — expected-fee
+  records must NEVER enter that 409 check and must not cascade (E5/FR-11).
+  Source: `app/r_units.py`.
+- **A-5 — launch and isolation posture** (false-red fix, screen P2): the
+  server entry is `python app/server.py` run from the repo root, binding the
+  `PORT` env (clone default 8651) on loopback under the harness; DB file via
+  `BOSTADSRATT_DB`; the harness runs the server with `SYRSAN_DOOR_TOKEN` set
+  (door ARMED) and every client request carries cookie `syrsan_door`. This is
+  the app's own `tests/conftest.py` "collection posture": arming the door is
+  what skips the `DemoWriteGuard` 10-writes/300 s token bucket that would
+  otherwise false-red the suite's per-test `POST /api/seed/reset`. With
+  `PUBLISH_MODE` unset, `POST /api/seed/reset` answers `200`. Sources:
+  `app/server.py`, `app/main.py`, `app/door.py`, `app/demo_guard.py`,
+  `app/r_import.py`.
+- **A-6 — seed-size enforcement**: §Data's "36 units" is asserted literally by
+  the `seed_units` fixture (was: only "non-empty").
+- **A-7 — SPA pins restored (acceptance #8, screen P2)**: the crawler's own
+  fetched-module set must contain a module URL ending `/js/views/avgifter.js`
+  (FR-9 filename pin, served from `web/js/views/avgifter.js`); the route key
+  `avgifter`, the FR-10 hooks `data-status`/`row-forfallen` and the seven
+  existing route hashes are matched only in QUOTED contexts (comment-
+  incidental strings excluded; a comment that itself quotes an identifier is
+  the accepted residual); all seven existing tab labels (`Översikt`,
+  `Lägenheter`, `Medlemmar`, `Ekonomi`, `Kalkyl`, `Granskning`,
+  `Årsredovisning`) are pinned. Nav ORDER remains the spec's optional browser
+  pass — recorded limit. Source: `web/js/router.js`, `web/index.html`.
+- **A-8 — totals are exact sums, never re-rounded** (clarifications
+  "Rounding"): the FR-4 totals recompute asserts strict float equality on the
+  API's own returned numbers; if a recorded reference run shows order-
+  dependent float noise, relax to `abs_tol=1e-6` AT FREEZE and note it on the
+  seal — the former `abs_tol=0.01` is retired.
+- **A-9 — recorded snapshot deviation**: the FR-8 byte-snapshot uses
+  `/api/redovisning/2024` + `/api/redovisning/2023` (seeded bokslut years) plus
+  `ar=2026`, `ar=2025` and `kategori=avgift` transaction filters, deliberately
+  instead of acceptance #7's example `redovisning/2026` (no seeded bokslut for
+  2026 — the literal example would false-red); recorded so the seal is not read
+  as covering the literal example.
+
+Restart persistence (acceptance #9, screen contract-gap row) is now sealed by a
+SECOND server process spawned on a free loopback port against the SAME
+`WFAB_DB` file (`tests-sealed/T04/conftest.py` fixture `spawn_server`, test in
+`test_fr11_reset.py`) — the HTTP-surface equivalent of the spec's "new
+TestClient on the same DB file". The whole-text byte comparison (FR-8) is kept
+per the spec's own "byte-identical" wording; determinism against the reference
+run is a seal-time check. MC 13495.

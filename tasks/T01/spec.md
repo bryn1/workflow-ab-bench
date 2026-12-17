@@ -117,3 +117,31 @@ requirement list FR-1 through FR-25 above, and any check beyond that list is out
 - Admin CLI: `DB_PATH=<path> python -m app.stats --json`.
 - Environment: must run on a fresh checkout with only Python 3.10+ installed — no third-party
   packages, no network access beyond loopback.
+
+## Amendments (pre-freeze)
+
+Clarifications for the sealed acceptance suite (tests-sealed/T01). Each rephrases one
+existing clause and changes nothing it pins; no new requirement is introduced.
+
+- §Data seed hook (self-sufficiency): `DB_PATH=<path> python -m app.db --init --seed` is the
+  complete seed bootstrap and is sufficient on a fresh checkout with nothing else run first,
+  schema creation included (its `--init` performs it). — The original pinned only bare
+  `--init` as the fresh-checkout bootstrap and never pinned a second `--init` on an
+  initialized schema; an impl erroring on re-init is spec-literal, so the suite runs the
+  seed command alone.
+- §Data seed hook (stdout shape): the pinned lines are the three JSON-object lines (each
+  starting `{`) in the pinned order; the seed command may print additional non-JSON chatter
+  to stdout but must not print extra lines that parse as JSON objects before the pinned
+  three. — stdout exclusivity is pinned only for the FR-23 stats CLI; this lets the oracle
+  tolerate a harmless banner without misattributing it to the impl, while the JSON-line
+  contract stays strict.
+- FR-1 (bind host): the server accepts HTTP requests on the IPv4 loopback address
+  127.0.0.1 at the configured `PORT` (a wildcard or dual-stack bind satisfies this). — The
+  original pinned the port and the 5-second answer but not the bind address; the acceptance
+  harness connects to 127.0.0.1 only, so an IPv6-only-loopback bind would be untestable.
+  This clarifies reachability and forbids no spec-literal bind.
+- FR-23 (top_codes scope): "the ten highest-hit entries" ranges over all non-deleted
+  entries — including never-clicked and expired ones — sorted by hits descending then code
+  ascending, truncated to the ten highest. — The original wording says "entries", not
+  "clicked entries"; this pins the scope so the sealed cap check measures truncation and
+  tie order, not an inclusion ambiguity.
