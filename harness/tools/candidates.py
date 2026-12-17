@@ -272,7 +272,7 @@ def generate(task_dir, sandbox_dir, wave_dir, wave_id, *,
              vm100_url=VM100_URL, lane_e_url=LANE_E_URL,
              temperature=TEMPERATURE, top_p=TOP_P, max_tokens=MAX_TOKENS,
              timeout=TIMEOUT, get_fn=get_json, post_fn=post_json,
-             usage_fetch_fn=None, sleep=time.sleep):
+             usage_fetch_fn=None, sleep=time.sleep, reuse_groups=()):
     """Run one B2 wave; returns the wave-summary dict. Raises LoudFail /
     Vm100Down (main maps to exit 3 / 42)."""
     task_dir, wave_dir = Path(task_dir), Path(wave_dir)
@@ -281,6 +281,7 @@ def generate(task_dir, sandbox_dir, wave_dir, wave_id, *,
         clar = (task_dir / "clarifications.md").read_text(encoding="utf-8")
     except OSError as exc:
         raise LoudFail("task package unreadable: %r" % (exc,))
+    reuse_groups = tuple(reuse_groups)
     groups = [dict(GROUPS[0], base=vm100_url), dict(GROUPS[1], base=lane_e_url)]
     prompt = build_prompt(spec, clar, sandbox_dir)
     _write_json(wave_dir / "prompt.json", {"prompt": prompt, "wave_id": wave_id})
@@ -298,9 +299,21 @@ def generate(task_dir, sandbox_dir, wave_dir, wave_id, *,
             else (g["base"] + "/metrics", "prometheus")
         before = _capture(usage_fetch_fn, meter[1], meter[0], "h")
         for slot in g["slots"]:
-            resp, meta = _one_call(g, prompt, params, post_fn, timeout, sleep)
-            files, skipped = extract_files(_content_of(resp))
             raw = wave_dir / "cand-raw" / str(slot)
+            cached = raw / "response.json"
+            if g["group"] in reuse_groups and cached.exists():
+                # --reuse-group: completed calls stay; only extraction/anonymize re-run
+                w = json.loads(cached.read_text(encoding="utf-8"))
+                resp = w["response"]
+                meta = {k: v for k, v in w.items() if k in
+                        ("attempts", "api_wall_seconds")}
+                print("REUSE %s slot %s (call not re-run)" % (g["group"], slot))
+            else:
+                resp, meta = _one_call(g, prompt, params, post_fn, timeout, sleep)
+            files, skipped = extract_files(_content_of(resp))
+            tree_old = raw / "tree"
+            if tree_old.exists():
+                shutil.rmtree(tree_old)
             _write_json(raw / "response.json", {
                 "group": g["group"], "model": g["model"], "slot": slot,
                 "params": params, **meta,
@@ -362,6 +375,9 @@ def main(argv=None, *, get_fn=get_json, post_fn=post_json, usage_fetch_fn=None,
     ap.add_argument("--top-p", type=float, default=TOP_P)
     ap.add_argument("--max-tokens", type=int, default=MAX_TOKENS)
     ap.add_argument("--timeout", type=float, default=TIMEOUT)
+    ap.add_argument("--reuse-group", action="append", default=[],
+                    choices=["vm100", "lane_e"],
+                    help="skip API calls of an already-completed group; re-extract from disk")
     a = ap.parse_args(argv)
     wave_dir = Path(a.wave_dir)
     wave_id = a.wave_id or wave_dir.resolve().name
@@ -369,7 +385,8 @@ def main(argv=None, *, get_fn=get_json, post_fn=post_json, usage_fetch_fn=None,
         generate(a.task, a.sandbox, wave_dir, wave_id, vm100_url=a.vm100_url,
                  lane_e_url=a.lane_e_url, temperature=a.temperature, top_p=a.top_p,
                  max_tokens=a.max_tokens, timeout=a.timeout, get_fn=get_fn,
-                 post_fn=post_fn, usage_fetch_fn=usage_fetch_fn, sleep=sleep)
+                 post_fn=post_fn, usage_fetch_fn=usage_fetch_fn, sleep=sleep,
+                 reuse_groups=a.reuse_group)
     except Vm100Down as exc:  # protocol wave-abort signal (owner decides on the card)
         _abort_note(wave_dir, str(exc))
         print("WAVE ABORT (vm100-down rule, exit 42): %s" % exc, file=sys.stderr)
