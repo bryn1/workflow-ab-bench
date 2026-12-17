@@ -309,3 +309,13 @@ def test_missing_task_files_loud(tmp_path, pkg, capsys):
                   get_fn=api.get_json, post_fn=api.post_json,
                   usage_fetch_fn=make_usage_fetch(), sleep=no_sleep)
     assert code == 3 and "task package unreadable" in capsys.readouterr().err
+
+
+def test_extract_comment_dialect_header():
+    """'# FILE: <path>' as first body line is the same contract (wave
+    T01-B 2026-12-17: a candidate wrote the comment dialect; extraction is
+    form-tolerant, path-guessing never)."""
+    text = "```python\n# FILE: app/init.py\npass\n```\n```python\n  #FILE: b.py\nx\n```\n"
+    files, skipped = C.extract_files(text)
+    assert files == {"app/init.py": "pass", "b.py": "x"}
+    assert skipped == []

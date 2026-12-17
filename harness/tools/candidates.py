@@ -145,7 +145,8 @@ def _safe_rel(head):
 
 def extract_files(text):
     """{rel/path: content} + [skipped headers] from fenced blocks carrying a
-    FILE: header (first body line, or the fence info line). Prose -> no files."""
+    FILE: header (first body line — plain or '# '-commented — or the fence
+    info line). Prose -> no files."""
     files, skipped = {}, []
     lines = (text or "").split("\n")
     i = 0
@@ -165,7 +166,10 @@ def extract_files(text):
         if m:
             head = m.group(1)
         elif body:
-            m = _FILE_HEAD.match(body[0])
+            first = body[0].lstrip()
+            if first.startswith("#"):
+                first = first.lstrip("#").lstrip()  # comment dialect '# FILE: <path>'
+            m = _FILE_HEAD.match(first)
             if m:
                 head, content = m.group(1), body[1:]
         if head is None:
