@@ -13,6 +13,9 @@ Modules (one concern each):
     engine_args       wave-start engine snapshot: ssh config listing + sha256,
                       spark /v1/models -> runs/<wave>/engine-snapshot.json.
     runlog            results/runlog.jsonl append with §Run-log schema validation.
+    tools/candidates  Arm-B B2 wave generator: 3+3 coder calls (vm100 :8090 +
+                      Lane E :8888), FILE:/PATH extraction, usage snapshots via
+                      usage.py, N1 anonymization, vm100-down exit 42.
 
 The harness MEASURES run boundaries only; arm pipelines are spawned by the
 orchestrator outside this package. No secrets: the SYRSAN_DOOR_TOKEN posture is
