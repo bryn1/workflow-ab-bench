@@ -224,6 +224,90 @@ def _one_call(group, prompt, params, post_fn, timeout, sleep):
     raise LoudFail("lane E candidate call dead after retry: %r" % (last,))
 
 
+MAX_CONTINUATIONS = 2   # amendment A5 (owner ruling 2026-12-18, MC 13487):
+# "max 32k tokens should not be a limit that makes the bench fail, even
+# compaction may run" -> a finish_reason=length candidate gets up to
+# MAX_CONTINUATIONS continuations (its own output re-fed as the assistant
+# turn); still ONE logical one-shot generation, same sampling params.
+CONTINUE_MSG = ("Your previous answer hit the output length limit. Continue the answer "
+                "EXACTLY where it stopped: same format (===FILE=path=== blocks), do not "
+                "repeat any text already emitted, no acknowledgements, no commentary.")
+CONTINUE_MSG_EMPTY = ("Your previous attempt produced no answer text. Output the COMPLETE "
+                      "answer now in the required ===FILE=path=== format.")
+
+
+def _finish_of(resp):
+    try:
+        return resp["choices"][0].get("finish_reason")
+    except (KeyError, IndexError, TypeError):
+        return None
+
+
+def _usage_sum(*uses):
+    out = {}
+    for u in uses:
+        if not isinstance(u, dict):
+            continue
+        for k, v in u.items():
+            out[k] = (out.get(k) or 0) + v if isinstance(v, (int, float)) else out.get(k, v)
+    return out
+
+
+def _one_call_compact(group, prompt, params, post_fn, timeout, sleep):
+    """A5 compaction wrapper: continuation loop over _one_call (transport
+    retry rules identical to the first segment; a dead continuation call fails
+    loudly the same way)."""
+    resp, meta = _one_call(group, prompt, params, post_fn, timeout, sleep)
+    parts = [_content_of(resp)]
+    fins = [_finish_of(resp)]
+    uses = [resp.get("usage")]
+    seg = 0
+    url = group["base"] + "/v1/chat/completions"
+    while fins[-1] == "length" and seg < MAX_CONTINUATIONS:
+        seg += 1
+        acc = "".join(parts)
+        cont = CONTINUE_MSG_EMPTY if not acc.strip() else CONTINUE_MSG
+        payload = {"model": group["model"],
+                   "messages": [{"role": "user", "content": prompt},
+                                {"role": "assistant", "content": acc},
+                                {"role": "user", "content": cont}],
+                   "temperature": params["temperature"], "top_p": params["top_p"],
+                   "max_tokens": params["max_tokens"]}
+        last = None
+        cresp = None
+        cattempts = 0
+        t0 = time.monotonic()
+        for attempt in (1, 2):
+            cattempts = attempt
+            if attempt == 2:
+                sleep(BACKOFF)
+            try:
+                cresp = post_fn(url, payload, timeout)
+                break
+            except Exception as exc:  # noqa: BLE001
+                if not _is_transport(exc):
+                    raise LoudFail("non-transport API failure %s: %r" % (url, exc))
+                last = exc
+        meta["api_wall_seconds"] = round((meta.get("api_wall_seconds") or 0) +
+                                         (time.monotonic() - t0), 3)
+        if cresp is None:
+            if group["group"] == "vm100":
+                raise Vm100Down("vm100 continuation dead after retry: %r" % (last,))
+            raise LoudFail("lane E continuation dead after retry: %r" % (last,))
+        parts.append(_content_of(cresp))
+        fins.append(_finish_of(cresp))
+        uses.append(cresp.get("usage"))
+        meta["attempts"] = meta.get("attempts", 1) + cattempts
+    merged = dict(resp)
+    if seg:
+        merged["choices"] = [dict(resp["choices"][0],
+                                  message={"role": "assistant", "content": "".join(parts)})]
+        merged["usage"] = _usage_sum(*uses)
+    meta["continuations"] = seg
+    meta["finish_reasons"] = fins
+    return merged, meta
+
+
 def _content_of(resp):
     """choices present but content None/"" is a LIVE SHAPE (witness 2026-12-17:
     both engines think before answering; if the token budget is eaten by
@@ -309,7 +393,7 @@ def generate(task_dir, sandbox_dir, wave_dir, wave_id, *,
                         ("attempts", "api_wall_seconds")}
                 print("REUSE %s slot %s (call not re-run)" % (g["group"], slot))
             else:
-                resp, meta = _one_call(g, prompt, params, post_fn, timeout, sleep)
+                resp, meta = _one_call_compact(g, prompt, params, post_fn, timeout, sleep)
             files, skipped = extract_files(_content_of(resp))
             tree_old = raw / "tree"
             if tree_old.exists():
