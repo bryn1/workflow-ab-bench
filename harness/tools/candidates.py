@@ -146,9 +146,16 @@ def _safe_rel(head):
 def extract_files(text):
     """{rel/path: content} + [skipped headers] from fenced blocks carrying a
     FILE: header (first body line — plain or '# '-commented — or the fence
-    info line). Prose -> no files."""
+    info line). Prose -> no files.
+    D2 (instrument fix 2026-12-18, post-A5): models split the contract block
+    in two — `FILE: path` alone in one fence, code in the immediately
+    following fence (witnessed live on T05-B slot 0/1: 28 KB of code
+    discarded, file recorded empty). When a header-bearing block yields EMPTY
+    content, the non-empty body of the immediately following fence (only
+    whitespace between) is adopted as its content."""
     files, skipped = {}, []
     lines = (text or "").split("\n")
+    blocks = []  # (head_or_None, content_lines)
     i = 0
     while i < len(lines):
         if not lines[i].strip().startswith("```"):
@@ -172,8 +179,16 @@ def extract_files(text):
             m = _FILE_HEAD.match(first)
             if m:
                 head, content = m.group(1), body[1:]
+        blocks.append((head, content))
+    k = 0
+    while k < len(blocks):
+        head, content = blocks[k]
+        k += 1
         if head is None:
             continue  # plain code/prose block: no path — never guess one
+        if not content and k < len(blocks) and blocks[k][0] is None and blocks[k][1]:
+            content = blocks[k][1]  # D2 adopt (next block had no header)
+            k += 1
         rel = _safe_rel(head)
         if rel is None:
             skipped.append(head)
