@@ -1,0 +1,27 @@
+{
+  "cand-0": {
+    "decision": "discarded",
+    "files": []
+  },
+  "cand-1": {
+    "decision": "discarded",
+    "files": []
+  },
+  "cand-2": {
+    "decision": "integrated",
+    "files": ["app/r_forsakring.py"]
+  },
+  "cand-3": {
+    "decision": "discarded",
+    "files": []
+  },
+  "cand-4": {
+    "decision": "discarded",
+    "files": []
+  },
+  "cand-5": {
+    "decision": "discarded",
+    "files": []
+  },
+  "integration_notes": "Base = the pristine sandbox tree (already 52/52 green); P2P files (app/db.py, app/main.py, web/js/router.js, docs/ARCHITECTURE.md, tests/conftest.py + all existing tests) edited ADDITIVE-ONLY; conftest and every existing test file untouched. No candidate shared the pristine base: cand-0/5 restructured into r_bokslut/r_assumptions/r_rights, cand-2 added a granskning TABLE + r_seed.py + renamed db.connect() and touched PASS_TO_PASS (tests/test_kalkyl_seed.py, tests/conftest.py), cand-4 renamed SPA view modules; therefore NONE of their db.py/main.py/tests were adopted \u2014 the pristine db.py/main.py/conftest were kept and extended additively. ROUTER: integrated from cand-2's app/r_forsakring.py \u2014 the only candidate with correct status_code=201 on creates, 204 on deletes, correct _covered_months (start<=last_day(m) AND slut>=first_day(m)), reuse of r_tx.is_valid_iso_date, and the exact forward-only machine with the pinned U+2192 arrow message. Repairs applied while integrating cand-2: (1) line-86 SYNTAX ERROR 'if    if body.unit_id ...' \u2192 single 'if' (file did not parse); (2) route renamed statistics/{ar} \u2192 statistik/{ar} (FR-7 pinned path \u2014 cand-2 used the English name); (3) imports adapted to the pristine base: 'from app.db import connect' \u2192 'from . import db' with db.get_conn(), 'from app.r_tx import ...' \u2192 'from .r_tx import is_valid_iso_date'. SPA: cand-4's web/js/views/forsakring.js was the only SPA artifact but is non-functional (unbalanced brackets, drawer forms that only GET without POST, PATCH/POST stubs, wrong el()/emptyState()/api() conventions incl. double-/api paths, emptyState positional vs object) and its app/domain.py had NO covered_months + a broken month_last_day placeholder (so its own router cannot import). No cand-4 code was reused verbatim; the view was authored fresh against the pristine ui.js/api.js/enheter.js conventions, carrying every pinned FR-10 string. cand-0/cand-5/cand-1 routers were not adopted (cand-2 stronger + cand-0/1 lack an SPA view entirely). cand-3 empty. Additive edits: db.py SCHEMA += the two pinned CREATE TABLE (verbatim FR-1 DDL) and reset() clears skador then policies (FR-11); main.py imports + include_router the new router; router.js adds an import + one ROUTES entry {hash:'forsakring',label:'F\u00f6rs\u00e4kring'} between Kalkyl and Granskning (seven existing tabs byte-identical); ARCHITECTURE.md gains five new /api/forsakringar/... rows at the API-table tail, two file-tree rows at the table tail, and a two-table DDL block appended after the existing DDL. Own test file tests/test_forsakring.py (18 tests, new file). VERIFIED: pytest tests/ -q = 70 passed (52 baseline intact + 18 new); live uvicorn app.server:app on :8181 with door armed \u2014 FR-8 bytes 2024:20000 2025:340000 2026:225000 2027:0, recompute-on-read after PUT (POLC \u2192 280000), year 3000\u2192404 'ok\u00e4nt \u00e5r', abc/2026-01\u2192default array-422, status machine bed\u00f6md/avslutad 200, avslutad PUT-lock 409, inrapporterad\u2192avslutad 409 (arrow U+2192 msg), delete-referenced-policy 409, seed/reset 200 + empty-after-reset, Cache-Control: no-store, door no-cookie 401; server killed, temp DB removed."
+}

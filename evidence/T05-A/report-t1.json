@@ -1,0 +1,273 @@
+{
+ "run_id": "T05-A-t1",
+ "task_id": "T05",
+ "label": "t1-a1",
+ "classification": "green",
+ "exit_code": 0,
+ "failed": 0,
+ "tests": {
+  "test_entries_exits.py::test_fr14_entry_ok_first_event_any_ts": "passed",
+  "test_entries_exits.py::test_fr15_entry_refusals": "passed",
+  "test_entries_exits.py::test_fr15_entry_ts_must_be_strictly_later": "passed",
+  "test_entries_exits.py::test_fr13_malformed_datetimes_400": "passed",
+  "test_entries_exits.py::test_fr16_capacity_refusal_byte_pinned": "passed",
+  "test_entries_exits.py::test_q4_earlier_ts_cannot_dodge_capacity": "passed",
+  "test_entries_exits.py::test_fr18_fr20_exit_legs_and_sub_minute": "passed",
+  "test_entries_exits.py::test_fr19_fee_tier_boundaries": "passed",
+  "test_entries_exits.py::test_fr21_event_ledger_ids_and_kinds": "passed",
+  "test_garages.py::test_fr4_empty_garage_list_on_fresh_service": "passed",
+  "test_garages.py::test_fr5_create_shapes_ids_and_list_order": "passed",
+  "test_garages.py::test_fr6_invalid_garage_creates_all_400": "passed",
+  "test_garages.py::test_fr7_duplicate_name_409_case_insensitive_first_spelling_wins": "passed",
+  "test_garages.py::test_fr8_garage_detail_counts_and_404": "passed",
+  "test_garages.py::test_fr9_delete_garage_legs": "passed",
+  "test_garages.py::test_fr10_holder_validation_legs": "passed",
+  "test_garages.py::test_fr11_plate_path_normalization_legs": "passed",
+  "test_lifecycle.py::test_fr17_plate_delete_semantics": "passed",
+  "test_lifecycle.py::test_fr28_state_survives_restart": "passed",
+  "test_lifecycle.py::test_fr2_db_file_removal_yields_factory_empty": "passed",
+  "test_lifecycle.py::test_fr27_replay_is_byte_identical": "passed",
+  "test_lifecycle.py::test_fr3_wire_shapes_and_unknown_routes": "passed",
+  "test_registrations.py::test_fr11_register_ok_lowercase_stored_uppercase": "passed",
+  "test_registrations.py::test_fr11_plate_unique_system_wide": "passed",
+  "test_registrations.py::test_fr10_plate_alphabet_legs": "passed",
+  "test_registrations.py::test_fr12_registration_list_sorted_and_empty": "passed",
+  "test_statement.py::test_worked_example_timeline_verbatim": "passed",
+  "test_statement.py::test_fr22_statement_full_body_after_timeline": "passed",
+  "test_statement.py::test_fr24_as_of_hides_later_events": "passed",
+  "test_statement.py::test_fr24_open_session_shape": "passed",
+  "test_statement.py::test_fr24_open_session_no_exit_recorded": "passed",
+  "test_statement.py::test_fr23_cross_month_billed_at_exit": "passed",
+  "test_statement.py::test_fr26_month_boundary_and_as_of_inclusive": "passed",
+  "test_statement.py::test_eb7_exact_midnight_exit_bills_april": "passed",
+  "test_statement.py::test_fr25_empty_statement_is_zeroed_200": "passed",
+  "test_statement.py::test_fr26_statement_error_legs": "passed"
+ },
+ "durations": {
+  "test_entries_exits.py::test_fr14_entry_ok_first_event_any_ts": 0.48447130795102566,
+  "test_entries_exits.py::test_fr15_entry_refusals": 0.22145126725081354,
+  "test_entries_exits.py::test_fr15_entry_ts_must_be_strictly_later": 0.42953080497682095,
+  "test_entries_exits.py::test_fr13_malformed_datetimes_400": 0.45600310689769685,
+  "test_entries_exits.py::test_fr16_capacity_refusal_byte_pinned": 0.17744765302632004,
+  "test_entries_exits.py::test_q4_earlier_ts_cannot_dodge_capacity": 0.19220172706991434,
+  "test_entries_exits.py::test_fr18_fr20_exit_legs_and_sub_minute": 0.1662302480544895,
+  "test_entries_exits.py::test_fr19_fee_tier_boundaries": 0.25799418706446886,
+  "test_entries_exits.py::test_fr21_event_ledger_ids_and_kinds": 0.22821822809055448,
+  "test_garages.py::test_fr4_empty_garage_list_on_fresh_service": 0.11462773499079049,
+  "test_garages.py::test_fr5_create_shapes_ids_and_list_order": 0.13382254808675498,
+  "test_garages.py::test_fr6_invalid_garage_creates_all_400": 0.13966808200348169,
+  "test_garages.py::test_fr7_duplicate_name_409_case_insensitive_first_spelling_wins": 0.1361096928594634,
+  "test_garages.py::test_fr8_garage_detail_counts_and_404": 0.1605109559604898,
+  "test_garages.py::test_fr9_delete_garage_legs": 0.23438832897227257,
+  "test_garages.py::test_fr10_holder_validation_legs": 0.14015418011695147,
+  "test_garages.py::test_fr11_plate_path_normalization_legs": 0.22673028986901045,
+  "test_lifecycle.py::test_fr17_plate_delete_semantics": 0.2069419960025698,
+  "test_lifecycle.py::test_fr28_state_survives_restart": 0.42677100701257586,
+  "test_lifecycle.py::test_fr2_db_file_removal_yields_factory_empty": 0.3229364469880238,
+  "test_lifecycle.py::test_fr27_replay_is_byte_identical": 0.35735099494922906,
+  "test_lifecycle.py::test_fr3_wire_shapes_and_unknown_routes": 0.19170496496371925,
+  "test_registrations.py::test_fr11_register_ok_lowercase_stored_uppercase": 0.14911650901194662,
+  "test_registrations.py::test_fr11_plate_unique_system_wide": 0.18196395691484213,
+  "test_registrations.py::test_fr10_plate_alphabet_legs": 0.17049480299465358,
+  "test_registrations.py::test_fr12_registration_list_sorted_and_empty": 0.15142382797785103,
+  "test_statement.py::test_worked_example_timeline_verbatim": 0.2846786209847778,
+  "test_statement.py::test_fr22_statement_full_body_after_timeline": 0.31522253213915974,
+  "test_statement.py::test_fr24_as_of_hides_later_events": 0.2478953670943156,
+  "test_statement.py::test_fr24_open_session_shape": 0.26355419598985463,
+  "test_statement.py::test_fr24_open_session_no_exit_recorded": 0.15959415188990533,
+  "test_statement.py::test_fr23_cross_month_billed_at_exit": 0.25896469107829034,
+  "test_statement.py::test_fr26_month_boundary_and_as_of_inclusive": 0.18544177489820868,
+  "test_statement.py::test_eb7_exact_midnight_exit_bills_april": 0.16968047199770808,
+  "test_statement.py::test_fr25_empty_statement_is_zeroed_200": 0.1453065830282867,
+  "test_statement.py::test_fr26_statement_error_legs": 0.1975805340334773
+ },
+ "sandbox_report": {
+  "exit_code": 0,
+  "tests": [
+   {
+    "nodeid": "test_entries_exits.py::test_fr14_entry_ok_first_event_any_ts",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_entries_exits.py::test_fr15_entry_refusals",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_entries_exits.py::test_fr15_entry_ts_must_be_strictly_later",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_entries_exits.py::test_fr13_malformed_datetimes_400",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_entries_exits.py::test_fr16_capacity_refusal_byte_pinned",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_entries_exits.py::test_q4_earlier_ts_cannot_dodge_capacity",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_entries_exits.py::test_fr18_fr20_exit_legs_and_sub_minute",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_entries_exits.py::test_fr19_fee_tier_boundaries",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_entries_exits.py::test_fr21_event_ledger_ids_and_kinds",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_garages.py::test_fr4_empty_garage_list_on_fresh_service",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_garages.py::test_fr5_create_shapes_ids_and_list_order",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_garages.py::test_fr6_invalid_garage_creates_all_400",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_garages.py::test_fr7_duplicate_name_409_case_insensitive_first_spelling_wins",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_garages.py::test_fr8_garage_detail_counts_and_404",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_garages.py::test_fr9_delete_garage_legs",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_garages.py::test_fr10_holder_validation_legs",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_garages.py::test_fr11_plate_path_normalization_legs",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_lifecycle.py::test_fr17_plate_delete_semantics",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_lifecycle.py::test_fr28_state_survives_restart",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_lifecycle.py::test_fr2_db_file_removal_yields_factory_empty",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_lifecycle.py::test_fr27_replay_is_byte_identical",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_lifecycle.py::test_fr3_wire_shapes_and_unknown_routes",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_registrations.py::test_fr11_register_ok_lowercase_stored_uppercase",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_registrations.py::test_fr11_plate_unique_system_wide",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_registrations.py::test_fr10_plate_alphabet_legs",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_registrations.py::test_fr12_registration_list_sorted_and_empty",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_statement.py::test_worked_example_timeline_verbatim",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_statement.py::test_fr22_statement_full_body_after_timeline",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_statement.py::test_fr24_as_of_hides_later_events",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_statement.py::test_fr24_open_session_shape",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_statement.py::test_fr24_open_session_no_exit_recorded",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_statement.py::test_fr23_cross_month_billed_at_exit",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_statement.py::test_fr26_month_boundary_and_as_of_inclusive",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_statement.py::test_eb7_exact_midnight_exit_bills_april",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_statement.py::test_fr25_empty_statement_is_zeroed_200",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_statement.py::test_fr26_statement_error_legs",
+    "status": "passed",
+    "message": null
+   }
+  ]
+ },
+ "sandbox_report_path": "/home/claudecode/Projekt/workflow-ab-bench/runs/scale-2026-12-18/T05-A-t1/t1-a1.report.json",
+ "raw_report": "/home/claudecode/Projekt/workflow-ab-bench/runs/scale-2026-12-18/T05-A-t1/private/t1-a1.raw.json",
+ "attempts": 1,
+ "notes": ""
+}

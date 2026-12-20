@@ -1,0 +1,266 @@
+{
+ "run_id": "T03-B-t2",
+ "task_id": "T03",
+ "label": "t2-a1",
+ "classification": "green",
+ "exit_code": 0,
+ "failed": 0,
+ "tests": {
+  "test_fr1_fr3_board.py::test_fr1_import_returns_imported_skipped": "passed",
+  "test_fr1_fr3_board.py::test_fr3_seeded_posture": "passed",
+  "test_fr1_fr3_board.py::test_fr3_month_full_year_month_422_on_2024_13": "passed",
+  "test_fr1_fr3_board.py::test_fr3_month_bare_number_422": "passed",
+  "test_fr1_fr3_board.py::test_fr3_month_missing_422": "passed",
+  "test_fr1_fr3_board.py::test_fr3_empty_month_is_state_not_error": "passed",
+  "test_fr1_fr3_board.py::test_fr3_obundna_ordered_datum_then_id": "passed",
+  "test_fr1_fr3_board.py::test_fr2_recon_read_only_no_rebooking": "passed",
+  "test_fr1_fr3_board.py::test_fr12_docs_architecture_pins_new_endpoints": "passed",
+  "test_fr4_fr6_matching.py::test_fr4_auto_match_by_designation": "passed",
+  "test_fr4_fr6_matching.py::test_fr4_month_scoping_deposit_month_only": "passed",
+  "test_fr4_fr6_matching.py::test_fr4_tolerance_inclusive_at_one_kr": "passed",
+  "test_fr4_fr6_matching.py::test_fr4_surname_token_case_insensitive": "passed",
+  "test_fr4_fr6_matching.py::test_fr4_uppercase_surname_fold": "passed",
+  "test_fr4_fr6_matching.py::test_fr4_surname_token_delimiter_negative": "passed",
+  "test_fr4_fr6_matching.py::test_fr4_digit_adjacent_designation_negative": "passed",
+  "test_fr4_fr6_matching.py::test_fr4_csv_without_beskrivning_never_autos": "passed",
+  "test_fr4_fr6_matching.py::test_fr5_leftmost_designation_token_wins": "passed",
+  "test_fr4_fr6_matching.py::test_fr5_designation_token_beats_surname_token": "passed",
+  "test_fr4_fr6_matching.py::test_fr6_two_deposits_one_fee_earlier_datum_wins": "passed",
+  "test_fr4_fr6_matching.py::test_fr6_second_deposit_on_covered_fee_409": "passed",
+  "test_fr7_link.py::test_fr7_manual_link_happy_path": "passed",
+  "test_fr7_link.py::test_fr7_repeat_link_409_already_lankad": "passed",
+  "test_fr7_link.py::test_fr7_unknown_transaction_404": "passed",
+  "test_fr7_link.py::test_fr7_unknown_unit_404": "passed",
+  "test_fr7_link.py::test_fr7_malformed_manad_422": "passed",
+  "test_fr7_link.py::test_fr7_linking_a_booked_fee_422": "passed",
+  "test_fr7_link.py::test_fr7_link_before_booking_422": "passed",
+  "test_fr8_fr10_and_p2p.py::test_fr8_unlink_manual_204_roundtrip": "passed",
+  "test_fr8_fr10_and_p2p.py::test_fr8_unlink_automatic_409": "passed",
+  "test_fr8_fr10_and_p2p.py::test_fr8_unlink_not_linked_404": "passed",
+  "test_fr8_fr10_and_p2p.py::test_fr9_recalculation_after_deposit_delete": "passed",
+  "test_fr8_fr10_and_p2p.py::test_fr9_manual_link_persists_until_seed_reset": "passed",
+  "test_fr8_fr10_and_p2p.py::test_fr10_spa_pins_view_strings_in_scripts": "passed",
+  "test_fr8_fr10_and_p2p.py::test_fr1_p2p_existing_routes_respond": "passed"
+ },
+ "durations": {
+  "test_fr1_fr3_board.py::test_fr1_import_returns_imported_skipped": 12.891534514958039,
+  "test_fr1_fr3_board.py::test_fr3_seeded_posture": 3.4722973789903335,
+  "test_fr1_fr3_board.py::test_fr3_month_full_year_month_422_on_2024_13": 0.9625601630541496,
+  "test_fr1_fr3_board.py::test_fr3_month_bare_number_422": 0.6780242589884438,
+  "test_fr1_fr3_board.py::test_fr3_month_missing_422": 0.5523690960253589,
+  "test_fr1_fr3_board.py::test_fr3_empty_month_is_state_not_error": 1.1662903840187937,
+  "test_fr1_fr3_board.py::test_fr3_obundna_ordered_datum_then_id": 1.7654728359775618,
+  "test_fr1_fr3_board.py::test_fr2_recon_read_only_no_rebooking": 1.5499500829610042,
+  "test_fr1_fr3_board.py::test_fr12_docs_architecture_pins_new_endpoints": 0.7473732029902749,
+  "test_fr4_fr6_matching.py::test_fr4_auto_match_by_designation": 2.8038994529633783,
+  "test_fr4_fr6_matching.py::test_fr4_month_scoping_deposit_month_only": 2.7460961280739866,
+  "test_fr4_fr6_matching.py::test_fr4_tolerance_inclusive_at_one_kr": 0.8315832630032673,
+  "test_fr4_fr6_matching.py::test_fr4_surname_token_case_insensitive": 1.3109282130026259,
+  "test_fr4_fr6_matching.py::test_fr4_uppercase_surname_fold": 2.604969803011045,
+  "test_fr4_fr6_matching.py::test_fr4_surname_token_delimiter_negative": 2.6250213320017792,
+  "test_fr4_fr6_matching.py::test_fr4_digit_adjacent_designation_negative": 7.5184853009996,
+  "test_fr4_fr6_matching.py::test_fr4_csv_without_beskrivning_never_autos": 4.371075153001584,
+  "test_fr4_fr6_matching.py::test_fr5_leftmost_designation_token_wins": 1.3971131269354373,
+  "test_fr4_fr6_matching.py::test_fr5_designation_token_beats_surname_token": 2.3730911889579147,
+  "test_fr4_fr6_matching.py::test_fr6_two_deposits_one_fee_earlier_datum_wins": 1.4006567409960553,
+  "test_fr4_fr6_matching.py::test_fr6_second_deposit_on_covered_fee_409": 2.5911294511170126,
+  "test_fr7_link.py::test_fr7_manual_link_happy_path": 6.072818848013412,
+  "test_fr7_link.py::test_fr7_repeat_link_409_already_lankad": 2.8465788039611652,
+  "test_fr7_link.py::test_fr7_unknown_transaction_404": 2.9308323329896666,
+  "test_fr7_link.py::test_fr7_unknown_unit_404": 3.4708838190417737,
+  "test_fr7_link.py::test_fr7_malformed_manad_422": 5.63919521094067,
+  "test_fr7_link.py::test_fr7_linking_a_booked_fee_422": 7.883209949999582,
+  "test_fr7_link.py::test_fr7_link_before_booking_422": 2.319648917997256,
+  "test_fr8_fr10_and_p2p.py::test_fr8_unlink_manual_204_roundtrip": 5.937403495016042,
+  "test_fr8_fr10_and_p2p.py::test_fr8_unlink_automatic_409": 3.267648662033025,
+  "test_fr8_fr10_and_p2p.py::test_fr8_unlink_not_linked_404": 4.075733461068012,
+  "test_fr8_fr10_and_p2p.py::test_fr9_recalculation_after_deposit_delete": 5.0455812939908355,
+  "test_fr8_fr10_and_p2p.py::test_fr9_manual_link_persists_until_seed_reset": 32.21603033802239,
+  "test_fr8_fr10_and_p2p.py::test_fr10_spa_pins_view_strings_in_scripts": 2.6203584929462522,
+  "test_fr8_fr10_and_p2p.py::test_fr1_p2p_existing_routes_respond": 3.762344592018053
+ },
+ "sandbox_report": {
+  "exit_code": 0,
+  "tests": [
+   {
+    "nodeid": "test_fr1_fr3_board.py::test_fr1_import_returns_imported_skipped",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr1_fr3_board.py::test_fr3_seeded_posture",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr1_fr3_board.py::test_fr3_month_full_year_month_422_on_2024_13",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr1_fr3_board.py::test_fr3_month_bare_number_422",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr1_fr3_board.py::test_fr3_month_missing_422",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr1_fr3_board.py::test_fr3_empty_month_is_state_not_error",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr1_fr3_board.py::test_fr3_obundna_ordered_datum_then_id",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr1_fr3_board.py::test_fr2_recon_read_only_no_rebooking",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr1_fr3_board.py::test_fr12_docs_architecture_pins_new_endpoints",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_fr6_matching.py::test_fr4_auto_match_by_designation",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_fr6_matching.py::test_fr4_month_scoping_deposit_month_only",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_fr6_matching.py::test_fr4_tolerance_inclusive_at_one_kr",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_fr6_matching.py::test_fr4_surname_token_case_insensitive",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_fr6_matching.py::test_fr4_uppercase_surname_fold",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_fr6_matching.py::test_fr4_surname_token_delimiter_negative",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_fr6_matching.py::test_fr4_digit_adjacent_designation_negative",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_fr6_matching.py::test_fr4_csv_without_beskrivning_never_autos",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_fr6_matching.py::test_fr5_leftmost_designation_token_wins",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_fr6_matching.py::test_fr5_designation_token_beats_surname_token",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_fr6_matching.py::test_fr6_two_deposits_one_fee_earlier_datum_wins",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_fr6_matching.py::test_fr6_second_deposit_on_covered_fee_409",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr7_link.py::test_fr7_manual_link_happy_path",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr7_link.py::test_fr7_repeat_link_409_already_lankad",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr7_link.py::test_fr7_unknown_transaction_404",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr7_link.py::test_fr7_unknown_unit_404",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr7_link.py::test_fr7_malformed_manad_422",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr7_link.py::test_fr7_linking_a_booked_fee_422",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr7_link.py::test_fr7_link_before_booking_422",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr8_fr10_and_p2p.py::test_fr8_unlink_manual_204_roundtrip",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr8_fr10_and_p2p.py::test_fr8_unlink_automatic_409",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr8_fr10_and_p2p.py::test_fr8_unlink_not_linked_404",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr8_fr10_and_p2p.py::test_fr9_recalculation_after_deposit_delete",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr8_fr10_and_p2p.py::test_fr9_manual_link_persists_until_seed_reset",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr8_fr10_and_p2p.py::test_fr10_spa_pins_view_strings_in_scripts",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr8_fr10_and_p2p.py::test_fr1_p2p_existing_routes_respond",
+    "status": "passed",
+    "message": null
+   }
+  ]
+ },
+ "sandbox_report_path": "/home/claudecode/Projekt/workflow-ab-bench/runs/pilot-2026-12-17/T03-B-t2/t2-a1.report.json",
+ "raw_report": "/home/claudecode/Projekt/workflow-ab-bench/runs/pilot-2026-12-17/T03-B-t2/private/t2-a1.raw.json",
+ "attempts": 1,
+ "notes": ""
+}

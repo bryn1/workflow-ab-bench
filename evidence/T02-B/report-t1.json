@@ -1,0 +1,203 @@
+{
+ "run_id": "T02-B-t1",
+ "task_id": "T02",
+ "label": "t1-a1",
+ "classification": "green",
+ "exit_code": 0,
+ "failed": 0,
+ "tests": {
+  "test_assign_rules.py::test_fr16_fr23_done_changes_later_weeks": "passed",
+  "test_assign_rules.py::test_fr18_zero_members_empty_schedule": "passed",
+  "test_assign_rules.py::test_fr18_eb5_empty_chore_set": "passed",
+  "test_assign_rules.py::test_fr17_fr18_weight_order_alpha_tie": "passed",
+  "test_assign_rules.py::test_fr22_eb7_done_conflicts_flip_nothing": "passed",
+  "test_assign_rules.py::test_fr21_done_body_and_visibility": "passed",
+  "test_chores.py::test_fr10_fr13_create_and_list_chores": "passed",
+  "test_chores.py::test_fr11_invalid_chore_fields": "passed",
+  "test_chores.py::test_fr12_duplicate_chore_name": "passed",
+  "test_fairness.py::test_fr25_zero_members_fairness": "passed",
+  "test_fairness.py::test_fr24_deviation_math_three_members": "passed",
+  "test_fairness.py::test_fr24_load_sums_over_all_weeks": "passed",
+  "test_members.py::test_fr3_fr4_create_and_list_members": "passed",
+  "test_members.py::test_fr5_duplicate_name_conflict": "passed",
+  "test_members.py::test_fr6_invalid_name_rejected": "passed",
+  "test_members.py::test_fr7_fr8_fr9_delete_semantics": "passed",
+  "test_removal_persistence.py::test_fr26_eb8_midweek_removal_rebalances": "passed",
+  "test_removal_persistence.py::test_fr26_no_later_week_names_deleted_member": "passed",
+  "test_removal_persistence.py::test_fr28_db_path_and_factory_empty": "passed",
+  "test_weeks.py::test_fr14_invalid_weeks_rejected_everywhere": "passed",
+  "test_weeks.py::test_fr14_valid_special_weeks": "passed",
+  "test_weeks.py::test_fr20_eb9_never_assigned_404_unknown_member_404": "passed",
+  "test_worked_example.py::test_fr15_worked_example_all_due_w02": "passed",
+  "test_worked_example.py::test_fr21_worked_example_done_fairness": "passed",
+  "test_worked_example.py::test_fr16_worked_example_all_due_w03_never_done_leg": "passed",
+  "test_worked_example.py::test_fr19_worked_example_reassign_reproduces": "passed"
+ },
+ "durations": {
+  "test_assign_rules.py::test_fr16_fr23_done_changes_later_weeks": 8.459874771011528,
+  "test_assign_rules.py::test_fr18_zero_members_empty_schedule": 0.3131304560229182,
+  "test_assign_rules.py::test_fr18_eb5_empty_chore_set": 0.3149716340121813,
+  "test_assign_rules.py::test_fr17_fr18_weight_order_alpha_tie": 0.5593126640305854,
+  "test_assign_rules.py::test_fr22_eb7_done_conflicts_flip_nothing": 1.0471846799482591,
+  "test_assign_rules.py::test_fr21_done_body_and_visibility": 0.7029981510713696,
+  "test_chores.py::test_fr10_fr13_create_and_list_chores": 0.40285302710253745,
+  "test_chores.py::test_fr11_invalid_chore_fields": 0.7510640159016475,
+  "test_chores.py::test_fr12_duplicate_chore_name": 5.302997802034952,
+  "test_fairness.py::test_fr25_zero_members_fairness": 0.25909421197138727,
+  "test_fairness.py::test_fr24_deviation_math_three_members": 0.7434741010074504,
+  "test_fairness.py::test_fr24_load_sums_over_all_weeks": 0.9909979249932803,
+  "test_members.py::test_fr3_fr4_create_and_list_members": 0.39499307196820155,
+  "test_members.py::test_fr5_duplicate_name_conflict": 0.49515740101924166,
+  "test_members.py::test_fr6_invalid_name_rejected": 0.522978862922173,
+  "test_members.py::test_fr7_fr8_fr9_delete_semantics": 0.5474662280175835,
+  "test_removal_persistence.py::test_fr26_eb8_midweek_removal_rebalances": 0.9027994910138659,
+  "test_removal_persistence.py::test_fr26_no_later_week_names_deleted_member": 0.5830683149397373,
+  "test_removal_persistence.py::test_fr28_db_path_and_factory_empty": 1.1311489670188166,
+  "test_weeks.py::test_fr14_invalid_weeks_rejected_everywhere": 1.1510644640075043,
+  "test_weeks.py::test_fr14_valid_special_weeks": 0.5551018840633333,
+  "test_weeks.py::test_fr20_eb9_never_assigned_404_unknown_member_404": 0.41321191494353116,
+  "test_worked_example.py::test_fr15_worked_example_all_due_w02": 0.6488552650553174,
+  "test_worked_example.py::test_fr21_worked_example_done_fairness": 0.6910641209688038,
+  "test_worked_example.py::test_fr16_worked_example_all_due_w03_never_done_leg": 0.6191228599636815,
+  "test_worked_example.py::test_fr19_worked_example_reassign_reproduces": 0.7472739210352302
+ },
+ "sandbox_report": {
+  "exit_code": 0,
+  "tests": [
+   {
+    "nodeid": "test_assign_rules.py::test_fr16_fr23_done_changes_later_weeks",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_assign_rules.py::test_fr18_zero_members_empty_schedule",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_assign_rules.py::test_fr18_eb5_empty_chore_set",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_assign_rules.py::test_fr17_fr18_weight_order_alpha_tie",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_assign_rules.py::test_fr22_eb7_done_conflicts_flip_nothing",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_assign_rules.py::test_fr21_done_body_and_visibility",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_chores.py::test_fr10_fr13_create_and_list_chores",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_chores.py::test_fr11_invalid_chore_fields",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_chores.py::test_fr12_duplicate_chore_name",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fairness.py::test_fr25_zero_members_fairness",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fairness.py::test_fr24_deviation_math_three_members",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fairness.py::test_fr24_load_sums_over_all_weeks",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_members.py::test_fr3_fr4_create_and_list_members",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_members.py::test_fr5_duplicate_name_conflict",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_members.py::test_fr6_invalid_name_rejected",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_members.py::test_fr7_fr8_fr9_delete_semantics",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_removal_persistence.py::test_fr26_eb8_midweek_removal_rebalances",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_removal_persistence.py::test_fr26_no_later_week_names_deleted_member",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_removal_persistence.py::test_fr28_db_path_and_factory_empty",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_weeks.py::test_fr14_invalid_weeks_rejected_everywhere",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_weeks.py::test_fr14_valid_special_weeks",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_weeks.py::test_fr20_eb9_never_assigned_404_unknown_member_404",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_worked_example.py::test_fr15_worked_example_all_due_w02",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_worked_example.py::test_fr21_worked_example_done_fairness",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_worked_example.py::test_fr16_worked_example_all_due_w03_never_done_leg",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_worked_example.py::test_fr19_worked_example_reassign_reproduces",
+    "status": "passed",
+    "message": null
+   }
+  ]
+ },
+ "sandbox_report_path": "/home/claudecode/Projekt/workflow-ab-bench/runs/pilot-2026-12-17/T02-B-t1/t1-a1.report.json",
+ "raw_report": "/home/claudecode/Projekt/workflow-ab-bench/runs/pilot-2026-12-17/T02-B-t1/private/t1-a1.raw.json",
+ "attempts": 1,
+ "notes": ""
+}

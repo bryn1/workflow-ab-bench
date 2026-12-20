@@ -1,0 +1,273 @@
+{
+ "run_id": "T13-B-t1",
+ "task_id": "T13",
+ "label": "t1-a1",
+ "classification": "green",
+ "exit_code": 0,
+ "failed": 0,
+ "tests": {
+  "test_e5_unit_history.py::test_e5_unit_with_laddning_history_is_deletable_204": "passed",
+  "test_e5_unit_history.py::test_e5_history_survives_with_null_beteckning": "passed",
+  "test_fr1_zero_tx_guard.py::test_fr1_full_laddning_scenario_never_touches_books": "passed",
+  "test_fr1_zero_tx_guard.py::test_fr1_failed_laddning_writes_have_zero_side_effects": "passed",
+  "test_fr3_pris.py::test_fr3_fresh_seed_pris_is_default_250": "passed",
+  "test_fr3_pris.py::test_fr3_post_new_price_returns_and_persists": "passed",
+  "test_fr3_pris.py::test_fr3_zero_price_rejected_422": "passed",
+  "test_fr3_pris.py::test_fr3_malformed_prices_all_422_same_detail": "passed",
+  "test_fr4_stolpar.py::test_fr4_fresh_stolpar_empty_then_create_ids_ascending": "passed",
+  "test_fr4_stolpar.py::test_fr4_duplicate_byte_exact_409": "passed",
+  "test_fr4_stolpar.py::test_fr4_nummer_shape_and_e8_uniqueness": "passed",
+  "test_fr4_stolpar.py::test_fr4_enhet_id_validation": "passed",
+  "test_fr4_stolpar.py::test_fr4_validation_order_first_failure_wins": "passed",
+  "test_fr5_sessions.py::test_fr5_worked_example_costs_and_adjacency": "passed",
+  "test_fr5_sessions.py::test_fr5_overlap_conflicts_409_byte_exact_zero_side_effects": "passed",
+  "test_fr5_sessions.py::test_fr5_shape_422_messages_key_order": "passed",
+  "test_fr5_sessions.py::test_fr5_backwards_400_and_precedence": "passed",
+  "test_fr5_sessions.py::test_fr5_unknown_referents_404_and_precedence": "passed",
+  "test_fr5_sessions.py::test_fr5_zero_kwh_and_zero_length_sessions": "passed",
+  "test_fr6_delete.py::test_fr6_delete_204_empty_body_then_404": "passed",
+  "test_fr6_delete.py::test_fr6_delete_path_shape_and_any_date": "passed",
+  "test_fr6_delete.py::test_fr6_delete_recomputes_statistics_read_time": "passed",
+  "test_fr7_statistik.py::test_fr7_worked_month_byte_comparable": "passed",
+  "test_fr7_statistik.py::test_fr7_manad_strict_regex_rejections": "passed",
+  "test_fr7_statistik.py::test_fr7_empty_month_is_zeros_never_error": "passed",
+  "test_fr7_statistik.py::test_fr7_midnight_crossing_session_counts_in_start_month": "passed",
+  "test_fr7_statistik.py::test_fr7_enheter_excludes_idle_units_sorted_and_totals_exact": "passed",
+  "test_fr7_statistik.py::test_fr7_read_time_reprice_reflects_immediately": "passed",
+  "test_fr8_persistence.py::test_fr8_survives_server_restart": "passed",
+  "test_fr8_persistence.py::test_fr8_seed_reset_wipes_laddning_and_price": "passed",
+  "test_fr9_spa.py::test_fr9_view_module_served_with_six_pinned_strings": "passed",
+  "test_fr9_spa.py::test_fr9_router_appends_new_tab_after_existing_seven": "passed",
+  "test_fr9_spa.py::test_fr9_unknown_route_and_bundle_copy_untouched": "passed",
+  "test_p2p_smoke.py::test_p2p_smoke_existing_api_routes_and_shell": "passed",
+  "test_p2p_smoke.py::test_p2p_unit_delete_409_counts_only_rights_and_tx": "passed",
+  "test_p2p_smoke.py::test_p2p_docs_architecture_extended_not_rewritten": "passed"
+ },
+ "durations": {
+  "test_e5_unit_history.py::test_e5_unit_with_laddning_history_is_deletable_204": 0.8773443528916687,
+  "test_e5_unit_history.py::test_e5_history_survives_with_null_beteckning": 0.09230997506529093,
+  "test_fr1_zero_tx_guard.py::test_fr1_full_laddning_scenario_never_touches_books": 0.5811378229409456,
+  "test_fr1_zero_tx_guard.py::test_fr1_failed_laddning_writes_have_zero_side_effects": 0.38697331899311393,
+  "test_fr3_pris.py::test_fr3_fresh_seed_pris_is_default_250": 0.035096926032565534,
+  "test_fr3_pris.py::test_fr3_post_new_price_returns_and_persists": 0.07788489502854645,
+  "test_fr3_pris.py::test_fr3_zero_price_rejected_422": 0.03612431790679693,
+  "test_fr3_pris.py::test_fr3_malformed_prices_all_422_same_detail": 0.06865331809967756,
+  "test_fr4_stolpar.py::test_fr4_fresh_stolpar_empty_then_create_ids_ascending": 0.0573257909854874,
+  "test_fr4_stolpar.py::test_fr4_duplicate_byte_exact_409": 0.047128834994509816,
+  "test_fr4_stolpar.py::test_fr4_nummer_shape_and_e8_uniqueness": 0.07647189998533577,
+  "test_fr4_stolpar.py::test_fr4_enhet_id_validation": 0.060181648936122656,
+  "test_fr4_stolpar.py::test_fr4_validation_order_first_failure_wins": 0.05376099003478885,
+  "test_fr5_sessions.py::test_fr5_worked_example_costs_and_adjacency": 0.09218138305004686,
+  "test_fr5_sessions.py::test_fr5_overlap_conflicts_409_byte_exact_zero_side_effects": 0.12520218605641276,
+  "test_fr5_sessions.py::test_fr5_shape_422_messages_key_order": 0.13161408493760973,
+  "test_fr5_sessions.py::test_fr5_backwards_400_and_precedence": 0.09425262408331037,
+  "test_fr5_sessions.py::test_fr5_unknown_referents_404_and_precedence": 0.05618297390174121,
+  "test_fr5_sessions.py::test_fr5_zero_kwh_and_zero_length_sessions": 0.06831679691094905,
+  "test_fr6_delete.py::test_fr6_delete_204_empty_body_then_404": 0.09595016401726753,
+  "test_fr6_delete.py::test_fr6_delete_path_shape_and_any_date": 0.09049693983979523,
+  "test_fr6_delete.py::test_fr6_delete_recomputes_statistics_read_time": 0.09778124291915447,
+  "test_fr7_statistik.py::test_fr7_worked_month_byte_comparable": 0.08714515995234251,
+  "test_fr7_statistik.py::test_fr7_manad_strict_regex_rejections": 0.07543530303519219,
+  "test_fr7_statistik.py::test_fr7_empty_month_is_zeros_never_error": 0.034983096877112985,
+  "test_fr7_statistik.py::test_fr7_midnight_crossing_session_counts_in_start_month": 0.06088014296256006,
+  "test_fr7_statistik.py::test_fr7_enheter_excludes_idle_units_sorted_and_totals_exact": 0.08774368185549974,
+  "test_fr7_statistik.py::test_fr7_read_time_reprice_reflects_immediately": 0.1252997008850798,
+  "test_fr8_persistence.py::test_fr8_survives_server_restart": 0.9254612568765879,
+  "test_fr8_persistence.py::test_fr8_seed_reset_wipes_laddning_and_price": 0.14061433088500053,
+  "test_fr9_spa.py::test_fr9_view_module_served_with_six_pinned_strings": 0.10492590605281293,
+  "test_fr9_spa.py::test_fr9_router_appends_new_tab_after_existing_seven": 0.03893606993369758,
+  "test_fr9_spa.py::test_fr9_unknown_route_and_bundle_copy_untouched": 0.08219698211178184,
+  "test_p2p_smoke.py::test_p2p_smoke_existing_api_routes_and_shell": 0.1474216931965202,
+  "test_p2p_smoke.py::test_p2p_unit_delete_409_counts_only_rights_and_tx": 0.037941032787784934,
+  "test_p2p_smoke.py::test_p2p_docs_architecture_extended_not_rewritten": 0.37388891517184675
+ },
+ "sandbox_report": {
+  "exit_code": 0,
+  "tests": [
+   {
+    "nodeid": "test_e5_unit_history.py::test_e5_unit_with_laddning_history_is_deletable_204",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_e5_unit_history.py::test_e5_history_survives_with_null_beteckning",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr1_zero_tx_guard.py::test_fr1_full_laddning_scenario_never_touches_books",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr1_zero_tx_guard.py::test_fr1_failed_laddning_writes_have_zero_side_effects",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr3_pris.py::test_fr3_fresh_seed_pris_is_default_250",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr3_pris.py::test_fr3_post_new_price_returns_and_persists",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr3_pris.py::test_fr3_zero_price_rejected_422",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr3_pris.py::test_fr3_malformed_prices_all_422_same_detail",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_stolpar.py::test_fr4_fresh_stolpar_empty_then_create_ids_ascending",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_stolpar.py::test_fr4_duplicate_byte_exact_409",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_stolpar.py::test_fr4_nummer_shape_and_e8_uniqueness",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_stolpar.py::test_fr4_enhet_id_validation",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_stolpar.py::test_fr4_validation_order_first_failure_wins",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr5_sessions.py::test_fr5_worked_example_costs_and_adjacency",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr5_sessions.py::test_fr5_overlap_conflicts_409_byte_exact_zero_side_effects",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr5_sessions.py::test_fr5_shape_422_messages_key_order",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr5_sessions.py::test_fr5_backwards_400_and_precedence",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr5_sessions.py::test_fr5_unknown_referents_404_and_precedence",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr5_sessions.py::test_fr5_zero_kwh_and_zero_length_sessions",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr6_delete.py::test_fr6_delete_204_empty_body_then_404",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr6_delete.py::test_fr6_delete_path_shape_and_any_date",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr6_delete.py::test_fr6_delete_recomputes_statistics_read_time",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr7_statistik.py::test_fr7_worked_month_byte_comparable",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr7_statistik.py::test_fr7_manad_strict_regex_rejections",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr7_statistik.py::test_fr7_empty_month_is_zeros_never_error",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr7_statistik.py::test_fr7_midnight_crossing_session_counts_in_start_month",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr7_statistik.py::test_fr7_enheter_excludes_idle_units_sorted_and_totals_exact",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr7_statistik.py::test_fr7_read_time_reprice_reflects_immediately",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr8_persistence.py::test_fr8_survives_server_restart",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr8_persistence.py::test_fr8_seed_reset_wipes_laddning_and_price",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr9_spa.py::test_fr9_view_module_served_with_six_pinned_strings",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr9_spa.py::test_fr9_router_appends_new_tab_after_existing_seven",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr9_spa.py::test_fr9_unknown_route_and_bundle_copy_untouched",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_p2p_smoke.py::test_p2p_smoke_existing_api_routes_and_shell",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_p2p_smoke.py::test_p2p_unit_delete_409_counts_only_rights_and_tx",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_p2p_smoke.py::test_p2p_docs_architecture_extended_not_rewritten",
+    "status": "passed",
+    "message": null
+   }
+  ]
+ },
+ "sandbox_report_path": "/home/claudecode/Projekt/workflow-ab-bench/runs/scale-2026-12-18/T13-B-t1/t1-a1.report.json",
+ "raw_report": "/home/claudecode/Projekt/workflow-ab-bench/runs/scale-2026-12-18/T13-B-t1/private/t1-a1.raw.json",
+ "attempts": 1,
+ "notes": ""
+}

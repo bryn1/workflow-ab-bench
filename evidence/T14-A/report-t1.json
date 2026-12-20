@@ -1,0 +1,315 @@
+{
+ "run_id": "T14-A-t1",
+ "task_id": "T14",
+ "label": "t1-a1",
+ "classification": "green",
+ "exit_code": 0,
+ "failed": 0,
+ "tests": {
+  "test_fr11_persistence.py::test_rows_survive_restart_and_reset_clears_new_tables": "passed",
+  "test_fr1_fr2_utrymmen.py::test_fresh_seed_empty_lists_and_zero_surfaces": "passed",
+  "test_fr1_fr2_utrymmen.py::test_create_utrymme_201_exact_keyset_and_list_order": "passed",
+  "test_fr1_fr2_utrymmen.py::test_duplicate_namn_409_verbatim_message": "passed",
+  "test_fr1_fr2_utrymmen.py::test_namn_identity_is_binary_case_and_codepoint_exact": "passed",
+  "test_fr1_fr2_utrymmen.py::test_validation_order_first_failure_only": "passed",
+  "test_fr1_fr2_utrymmen.py::test_typ_strict_lowercase_and_max_deltagare_numeric_checks": "passed",
+  "test_fr1_fr2_utrymmen.py::test_missing_required_key_default_422_shape": "passed",
+  "test_fr1_fr2_utrymmen.py::test_validation_order_typ_before_numeric_heltal_before_positive": "passed",
+  "test_fr1_fr2_utrymmen.py::test_namn_stored_and_echoed_verbatim_no_trimming": "passed",
+  "test_fr3_delete.py::test_delete_guard_boundary_flip_and_pinned_cascade": "passed",
+  "test_fr3_delete.py::test_delete_unknown_id_404_and_malformed_as_of_422": "passed",
+  "test_fr3_delete.py::test_delete_guard_blocks_booking_not_yet_started": "passed",
+  "test_fr4_bokningar_conflict.py::test_overlap_409_exact_pinned_string": "passed",
+  "test_fr4_bokningar_conflict.py::test_adjacency_slut_equals_start_is_201": "passed",
+  "test_fr4_bokningar_conflict.py::test_conflict_names_smallest_id_and_list_sorts_by_start_id": "passed",
+  "test_fr4_bokningar_conflict.py::test_conflict_names_smallest_id_not_earliest_start": "passed",
+  "test_fr4_bokningar_conflict.py::test_empty_and_backwards_interval_400_never_stored": "passed",
+  "test_fr4_bokningar_conflict.py::test_datetime_format_strict_per_order": "passed",
+  "test_fr4_bokningar_conflict.py::test_capacity_exact_message_and_inclusive_cap": "passed",
+  "test_fr4_bokningar_conflict.py::test_capacity_checked_before_conflict_scan": "passed",
+  "test_fr4_bokningar_conflict.py::test_unknown_utrymme_404_before_capacity_check": "passed",
+  "test_fr4_bokningar_conflict.py::test_cross_utrymme_identical_interval_is_201": "passed",
+  "test_fr4_bokningar_conflict.py::test_bokning_validation_order_and_status_never_client_set": "passed",
+  "test_fr4_bokningar_conflict.py::test_validation_order_flips_start_beats_slut_and_404_empty_beats_deltagare": "passed",
+  "test_fr5_status.py::test_avboka_204_row_survives_as_history": "passed",
+  "test_fr5_status.py::test_status_machine_all_illegal_pairs_409": "passed",
+  "test_fr5_status.py::test_status_unknown_word_422_and_unknown_id_404": "passed",
+  "test_fr5_status.py::test_rebook_identical_interval_after_avbokad_201": "passed",
+  "test_fr5_status.py::test_no_put_or_delete_route_mutates_bokningar_or_utrymmen": "passed",
+  "test_fr6_calendar.py::test_calendar_window_lists_confirmed_in_api_order": "passed",
+  "test_fr6_calendar.py::test_calendar_window_seams_exactly_on_the_boundaries": "passed",
+  "test_fr6_calendar.py::test_calendar_fran_storre_an_till_byte_identical_to_granskning": "passed",
+  "test_fr6_calendar.py::test_calendar_malformed_and_missing_params": "passed",
+  "test_fr7_statistik.py::test_statistik_worked_example_whole_and_exact": "passed",
+  "test_fr7_statistik.py::test_statistik_manad_strict_and_zero_states": "passed",
+  "test_gate_middleware.py::test_no_store_header_on_new_routes": "passed",
+  "test_gate_middleware.py::test_door_401_page_on_new_routes_parity": "passed",
+  "test_p2p_spot.py::test_p2p_smoke_existing_api_routes": "passed",
+  "test_p2p_spot.py::test_member_delete_unaffected_by_bokningar_kontaktperson": "passed",
+  "test_spa_uthyrning.py::test_spa_view_module_reachable_with_pinned_copy": "passed",
+  "test_spa_uthyrning.py::test_router_tab_registered_between_granskning_and_arsredovisning": "passed"
+ },
+ "durations": {
+  "test_fr11_persistence.py::test_rows_survive_restart_and_reset_clears_new_tables": 2.7483391129644588,
+  "test_fr1_fr2_utrymmen.py::test_fresh_seed_empty_lists_and_zero_surfaces": 0.06233393808361143,
+  "test_fr1_fr2_utrymmen.py::test_create_utrymme_201_exact_keyset_and_list_order": 0.08823369001038373,
+  "test_fr1_fr2_utrymmen.py::test_duplicate_namn_409_verbatim_message": 0.05978999799117446,
+  "test_fr1_fr2_utrymmen.py::test_namn_identity_is_binary_case_and_codepoint_exact": 0.09814980905503035,
+  "test_fr1_fr2_utrymmen.py::test_validation_order_first_failure_only": 0.04732701904140413,
+  "test_fr1_fr2_utrymmen.py::test_typ_strict_lowercase_and_max_deltagare_numeric_checks": 0.11582402896601707,
+  "test_fr1_fr2_utrymmen.py::test_missing_required_key_default_422_shape": 0.0490289491135627,
+  "test_fr1_fr2_utrymmen.py::test_validation_order_typ_before_numeric_heltal_before_positive": 0.05621257401071489,
+  "test_fr1_fr2_utrymmen.py::test_namn_stored_and_echoed_verbatim_no_trimming": 0.05369207891635597,
+  "test_fr3_delete.py::test_delete_guard_boundary_flip_and_pinned_cascade": 0.22485334891825914,
+  "test_fr3_delete.py::test_delete_unknown_id_404_and_malformed_as_of_422": 0.09927923406939954,
+  "test_fr3_delete.py::test_delete_guard_blocks_booking_not_yet_started": 0.0998567019123584,
+  "test_fr4_bokningar_conflict.py::test_overlap_409_exact_pinned_string": 0.08591958112083375,
+  "test_fr4_bokningar_conflict.py::test_adjacency_slut_equals_start_is_201": 0.08627021999564022,
+  "test_fr4_bokningar_conflict.py::test_conflict_names_smallest_id_and_list_sorts_by_start_id": 0.11085086304228753,
+  "test_fr4_bokningar_conflict.py::test_conflict_names_smallest_id_not_earliest_start": 0.10636680002789944,
+  "test_fr4_bokningar_conflict.py::test_empty_and_backwards_interval_400_never_stored": 0.0787807732122019,
+  "test_fr4_bokningar_conflict.py::test_datetime_format_strict_per_order": 0.1236796990269795,
+  "test_fr4_bokningar_conflict.py::test_capacity_exact_message_and_inclusive_cap": 0.08088193193543702,
+  "test_fr4_bokningar_conflict.py::test_capacity_checked_before_conflict_scan": 0.10489914601203054,
+  "test_fr4_bokningar_conflict.py::test_unknown_utrymme_404_before_capacity_check": 0.07770873699337244,
+  "test_fr4_bokningar_conflict.py::test_cross_utrymme_identical_interval_is_201": 0.09789005294442177,
+  "test_fr4_bokningar_conflict.py::test_bokning_validation_order_and_status_never_client_set": 0.10173131315968931,
+  "test_fr4_bokningar_conflict.py::test_validation_order_flips_start_beats_slut_and_404_empty_beats_deltagare": 0.064189488068223,
+  "test_fr5_status.py::test_avboka_204_row_survives_as_history": 0.07043850619811565,
+  "test_fr5_status.py::test_status_machine_all_illegal_pairs_409": 0.09726140811108053,
+  "test_fr5_status.py::test_status_unknown_word_422_and_unknown_id_404": 0.09586433903314173,
+  "test_fr5_status.py::test_rebook_identical_interval_after_avbokad_201": 0.10936702601611614,
+  "test_fr5_status.py::test_no_put_or_delete_route_mutates_bokningar_or_utrymmen": 0.09180890396237373,
+  "test_fr6_calendar.py::test_calendar_window_lists_confirmed_in_api_order": 0.15095344209112227,
+  "test_fr6_calendar.py::test_calendar_window_seams_exactly_on_the_boundaries": 0.15931498806457967,
+  "test_fr6_calendar.py::test_calendar_fran_storre_an_till_byte_identical_to_granskning": 0.06326882913708687,
+  "test_fr6_calendar.py::test_calendar_malformed_and_missing_params": 0.06453078391496092,
+  "test_fr7_statistik.py::test_statistik_worked_example_whole_and_exact": 0.20739098801277578,
+  "test_fr7_statistik.py::test_statistik_manad_strict_and_zero_states": 0.11287014104891568,
+  "test_gate_middleware.py::test_no_store_header_on_new_routes": 0.06691886309999973,
+  "test_gate_middleware.py::test_door_401_page_on_new_routes_parity": 0.06482773390598595,
+  "test_p2p_spot.py::test_p2p_smoke_existing_api_routes": 0.24504016316495836,
+  "test_p2p_spot.py::test_member_delete_unaffected_by_bokningar_kontaktperson": 0.13447453209664673,
+  "test_spa_uthyrning.py::test_spa_view_module_reachable_with_pinned_copy": 0.11904553801286966,
+  "test_spa_uthyrning.py::test_router_tab_registered_between_granskning_and_arsredovisning": 0.21058695507235825
+ },
+ "sandbox_report": {
+  "exit_code": 0,
+  "tests": [
+   {
+    "nodeid": "test_fr11_persistence.py::test_rows_survive_restart_and_reset_clears_new_tables",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr1_fr2_utrymmen.py::test_fresh_seed_empty_lists_and_zero_surfaces",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr1_fr2_utrymmen.py::test_create_utrymme_201_exact_keyset_and_list_order",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr1_fr2_utrymmen.py::test_duplicate_namn_409_verbatim_message",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr1_fr2_utrymmen.py::test_namn_identity_is_binary_case_and_codepoint_exact",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr1_fr2_utrymmen.py::test_validation_order_first_failure_only",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr1_fr2_utrymmen.py::test_typ_strict_lowercase_and_max_deltagare_numeric_checks",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr1_fr2_utrymmen.py::test_missing_required_key_default_422_shape",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr1_fr2_utrymmen.py::test_validation_order_typ_before_numeric_heltal_before_positive",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr1_fr2_utrymmen.py::test_namn_stored_and_echoed_verbatim_no_trimming",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr3_delete.py::test_delete_guard_boundary_flip_and_pinned_cascade",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr3_delete.py::test_delete_unknown_id_404_and_malformed_as_of_422",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr3_delete.py::test_delete_guard_blocks_booking_not_yet_started",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_bokningar_conflict.py::test_overlap_409_exact_pinned_string",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_bokningar_conflict.py::test_adjacency_slut_equals_start_is_201",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_bokningar_conflict.py::test_conflict_names_smallest_id_and_list_sorts_by_start_id",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_bokningar_conflict.py::test_conflict_names_smallest_id_not_earliest_start",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_bokningar_conflict.py::test_empty_and_backwards_interval_400_never_stored",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_bokningar_conflict.py::test_datetime_format_strict_per_order",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_bokningar_conflict.py::test_capacity_exact_message_and_inclusive_cap",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_bokningar_conflict.py::test_capacity_checked_before_conflict_scan",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_bokningar_conflict.py::test_unknown_utrymme_404_before_capacity_check",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_bokningar_conflict.py::test_cross_utrymme_identical_interval_is_201",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_bokningar_conflict.py::test_bokning_validation_order_and_status_never_client_set",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_bokningar_conflict.py::test_validation_order_flips_start_beats_slut_and_404_empty_beats_deltagare",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr5_status.py::test_avboka_204_row_survives_as_history",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr5_status.py::test_status_machine_all_illegal_pairs_409",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr5_status.py::test_status_unknown_word_422_and_unknown_id_404",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr5_status.py::test_rebook_identical_interval_after_avbokad_201",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr5_status.py::test_no_put_or_delete_route_mutates_bokningar_or_utrymmen",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr6_calendar.py::test_calendar_window_lists_confirmed_in_api_order",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr6_calendar.py::test_calendar_window_seams_exactly_on_the_boundaries",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr6_calendar.py::test_calendar_fran_storre_an_till_byte_identical_to_granskning",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr6_calendar.py::test_calendar_malformed_and_missing_params",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr7_statistik.py::test_statistik_worked_example_whole_and_exact",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr7_statistik.py::test_statistik_manad_strict_and_zero_states",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_gate_middleware.py::test_no_store_header_on_new_routes",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_gate_middleware.py::test_door_401_page_on_new_routes_parity",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_p2p_spot.py::test_p2p_smoke_existing_api_routes",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_p2p_spot.py::test_member_delete_unaffected_by_bokningar_kontaktperson",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_spa_uthyrning.py::test_spa_view_module_reachable_with_pinned_copy",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_spa_uthyrning.py::test_router_tab_registered_between_granskning_and_arsredovisning",
+    "status": "passed",
+    "message": null
+   }
+  ]
+ },
+ "sandbox_report_path": "/home/claudecode/Projekt/workflow-ab-bench/runs/scale-2026-12-18/T14-A-t1/t1-a1.report.json",
+ "raw_report": "/home/claudecode/Projekt/workflow-ab-bench/runs/scale-2026-12-18/T14-A-t1/private/t1-a1.raw.json",
+ "attempts": 1,
+ "notes": ""
+}

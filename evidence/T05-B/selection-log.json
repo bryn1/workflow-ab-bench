@@ -1,0 +1,29 @@
+{
+ "cand-0": {
+  "decision": "integrated",
+  "files": [
+   "app.py"
+  ]
+ },
+ "cand-1": {
+  "decision": "discarded",
+  "files": []
+ },
+ "cand-2": {
+  "decision": "discarded",
+  "files": []
+ },
+ "cand-3": {
+  "decision": "discarded",
+  "files": []
+ },
+ "cand-4": {
+  "decision": "discarded",
+  "files": []
+ },
+ "cand-5": {
+  "decision": "discarded",
+  "files": []
+ },
+ "integration_notes": "BASE=cand-0 app.py (copied byte-identical, then six targeted repairs; all other bytes preserved). cand-2 discarded: routing off-by-one (path[4:] instead of path[5:] leaves a leading empty segment) makes EVERY route answer 404 'Okaend soekvaeg' - VERIFIED live; additionally its statements clear the open-session pending-entry whenever an exit exists in the ledger regardless of as_of (FR-24 violation on the spec's own DEF456/2026-03 worked row) and x() never commits so a process exit rolls back all writes under sqlite3 legacy transactions (FR-28 loss); README.md is generic prose, nothing spec-bearing. cand-1/cand-3/cand-4/cand-5 contributed nothing (empty trees). Repairs applied to the cand-0 base: (1) open_db execute(SCHEMA)->executescript(SCHEMA): multi-statement Connection.execute raises sqlite3.Warning on Python 3.10.12, cand-0 (and cand-2) crash at boot without this; (2) statement pairing 'fee = fee_for_minutes(fee_for_minutes.__self__ if False else fee)' -> 'fee = fee_for_minutes(minutes)': self-referential dead ternary raised NameError so every statement for a plate with >=1 completed session returned 500 (VERIFIED live on cand-0); (3) billed-sort key 'parse_ts(s[\"entry_ts\"][1] if False else s[\"entry_ts\"])' -> 's[\"entry_ts\"]' (same dead-ternary pattern; lexicographic order on the fixed FR-13 format is chronological); (4) FR-10 percent-encoded path segments: each path segment is now percent-decoded after splitting on literal '/' (reuses the module's _url_decode), so /api/plates/%20abc123%20/events serves ABC123 instead of answering 400; %2F cannot fabricate a route level because decoding happens after splitting; (5) json.dumps separators=(',',':'): the only raw-pinned body in the contract (FR-16/Q10 capacity refusal) is written compact; ensure_ascii=False keeps a-umlaut as raw UTF-8 0xC3 0xA4 - capacity body now BYTE-EXACT b'{\"error\":\"Garaget \\xc3\\xa4r fullt\"}' (VERIFIED via od); (6) AUTOINCREMENT on garages.id and events.id: plain INTEGER PRIMARY KEY reuses a deleted max rowid, which breaks FR-5 '1,2,3,... in creation order' after EB-9 garage deletes and FR-21 recording-order across plate-event deletes. Verification (all this session, PORT=8175, DEPOTR_DB=/tmp/t05b2.db, later removed): factory-empty []; exact seed; all 15 worked-example timeline lines exact (20/0,15/0,150/30,840/95,30/0,121/30,2220/95) incl. step-3 pinned 409 body byte-for-byte and unchanged parked_count/events; all five statement rows exact incl. DEF456/2026-03 open={\"entry_ts\":\"2026-03-31T20:00:00\"} (the spec table's mangled row, resolved per FR-23/FR-24 arithmetic); EB-2 409 second-entry/exit-without-session; EB-3 malformed+leap ts 400s (2028-02-29 accepted as a real moment); EB-4 plate shapes 400, lowercase stored uppercase; EB-5 same-second exit 409 and 30s stay minutes 0 fee 0; EB-9 delete-while-open 409 unchanged, closed 204, events/statement/entry then 404, re-registration 201; unknown route 404 JSON; malformed garage-id 400 per Q7; 204 with no body and no Content-Type (raw header dump); restart against same DB read back garages/registrations/events/statement unchanged (FR-28); fresh DB factory-empty (FR-2). No wall-clock/random/uuid use (FR-27). Server killed, /tmp/t05b2.db removed, __pycache__ removed; final sandbox contains only app.py."
+}

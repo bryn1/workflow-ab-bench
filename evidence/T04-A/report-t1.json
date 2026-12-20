@@ -1,0 +1,287 @@
+{
+ "run_id": "T04-A-t1",
+ "task_id": "T04",
+ "label": "t1-a1",
+ "classification": "green",
+ "exit_code": 0,
+ "failed": 0,
+ "tests": {
+  "test_fr11_reset.py::test_fr11_seed_reset_clears_expected_records": "passed",
+  "test_fr11_reset.py::test_fr11_survives_server_restart": "passed",
+  "test_fr2_generate.py::test_fr2_generate_first_time_returns_201": "passed",
+  "test_fr2_generate.py::test_fr2_get_expected_never_generates": "passed",
+  "test_fr2_generate.py::test_fr1_default_amounts_use_rate_43": "passed",
+  "test_fr2_generate.py::test_fr1_body_rate_changes_amounts": "passed",
+  "test_fr2_generate.py::test_fr2_malformed_month_422": "passed",
+  "test_fr2_generate.py::test_fr2_rate_must_be_positive_422": "passed",
+  "test_fr2_generate.py::test_fr2_due_day_range_422": "passed",
+  "test_fr2_generate.py::test_fr2_month_before_feature_start_404": "passed",
+  "test_fr3_e5_units.py::test_fr3_regenerate_completes_the_set_after_a_late_unit": "passed",
+  "test_fr3_e5_units.py::test_e5_deleted_unit_expected_records_survive": "passed",
+  "test_fr3_e5_units.py::test_e5_unit_referenced_by_books_still_409": "passed",
+  "test_fr3_idempotence.py::test_fr3_regenerate_is_200_with_no_duplicates": "passed",
+  "test_fr3_idempotence.py::test_fr3_third_run_with_higher_rate_changes_nothing": "passed",
+  "test_fr4_expected.py::test_fr4_exact_shape_order_and_totals": "passed",
+  "test_fr4_expected.py::test_fr4_month_before_feature_start_404": "passed",
+  "test_fr4_expected.py::test_fr4_never_generated_month_404": "passed",
+  "test_fr4_expected.py::test_fr4_missing_or_invalid_month_422": "passed",
+  "test_fr4_expected.py::test_fr4_invalid_as_of_422": "passed",
+  "test_fr5_status.py::test_fr5_f\u00f6rfallen_only_strictly_after_due": "passed",
+  "test_fr5_status.py::test_fr5_booked_avgift_marks_only_that_unit_betald": "passed",
+  "test_fr5_status.py::test_fr5_manual_mark_survives_book_reversal": "passed",
+  "test_fr6_due_date.py::test_fr6_leap_year_clamp_2028": "passed",
+  "test_fr6_due_date.py::test_fr6_leap_year_clamp_2027_non_leap": "passed",
+  "test_fr6_due_date.py::test_fr6_status_boundary_on_clamped_leap_date": "passed",
+  "test_fr7_mark_paid.py::test_fr7_mark_paid_200_shape": "passed",
+  "test_fr7_mark_paid.py::test_fr7_mark_paid_twice_is_409": "passed",
+  "test_fr7_mark_paid.py::test_fr7_mark_paid_auto_paid_by_books_is_409": "passed",
+  "test_fr7_mark_paid.py::test_fr7_mark_paid_unknown_unit_404": "passed",
+  "test_fr7_mark_paid.py::test_fr7_mark_paid_ungenerated_month_404": "passed",
+  "test_fr7_mark_paid.py::test_fr7_mark_paid_malformed_month_422": "passed",
+  "test_fr7_mark_paid.py::test_fr7_mark_paid_non_integer_unit_id_422": "passed",
+  "test_fr8_no_double_count.py::test_fr8_generate_and_mark_paid_never_change_income": "passed",
+  "test_fr8_no_double_count.py::test_fr8_bulk_avgift_marks_all_betald_without_mark_paid": "passed",
+  "test_p2p_smoke.py::test_p2p_smoke_existing_api_routes": "passed",
+  "test_p2p_smoke.py::test_p2p_smoke_spa_shell_served": "passed",
+  "test_spa_reachability.py::test_spa_reachability_contains_all_pinned_strings": "passed"
+ },
+ "durations": {
+  "test_fr11_reset.py::test_fr11_seed_reset_clears_expected_records": 1.175904433010146,
+  "test_fr11_reset.py::test_fr11_survives_server_restart": 1.4146335270488635,
+  "test_fr2_generate.py::test_fr2_generate_first_time_returns_201": 0.08029078895924613,
+  "test_fr2_generate.py::test_fr2_get_expected_never_generates": 0.06380315701244399,
+  "test_fr2_generate.py::test_fr1_default_amounts_use_rate_43": 0.07074751396430656,
+  "test_fr2_generate.py::test_fr1_body_rate_changes_amounts": 0.07738064602017403,
+  "test_fr2_generate.py::test_fr2_malformed_month_422": 0.07684514194261283,
+  "test_fr2_generate.py::test_fr2_rate_must_be_positive_422": 0.0473622070858255,
+  "test_fr2_generate.py::test_fr2_due_day_range_422": 0.04574344796128571,
+  "test_fr2_generate.py::test_fr2_month_before_feature_start_404": 0.05104286799905822,
+  "test_fr3_e5_units.py::test_fr3_regenerate_completes_the_set_after_a_late_unit": 0.11372470000060275,
+  "test_fr3_e5_units.py::test_e5_deleted_unit_expected_records_survive": 0.14196015999186784,
+  "test_fr3_e5_units.py::test_e5_unit_referenced_by_books_still_409": 0.08190032304264605,
+  "test_fr3_idempotence.py::test_fr3_regenerate_is_200_with_no_duplicates": 0.11047893605427817,
+  "test_fr3_idempotence.py::test_fr3_third_run_with_higher_rate_changes_nothing": 0.11613064398989081,
+  "test_fr4_expected.py::test_fr4_exact_shape_order_and_totals": 0.07223928003804758,
+  "test_fr4_expected.py::test_fr4_month_before_feature_start_404": 0.04699071199866012,
+  "test_fr4_expected.py::test_fr4_never_generated_month_404": 0.0581830510054715,
+  "test_fr4_expected.py::test_fr4_missing_or_invalid_month_422": 0.0943175419815816,
+  "test_fr4_expected.py::test_fr4_invalid_as_of_422": 0.08471065101912245,
+  "test_fr5_status.py::test_fr5_f\u00f6rfallen_only_strictly_after_due": 0.07782542996574193,
+  "test_fr5_status.py::test_fr5_booked_avgift_marks_only_that_unit_betald": 0.098458037013188,
+  "test_fr5_status.py::test_fr5_manual_mark_survives_book_reversal": 0.1280732280574739,
+  "test_fr6_due_date.py::test_fr6_leap_year_clamp_2028": 0.058532955939881504,
+  "test_fr6_due_date.py::test_fr6_leap_year_clamp_2027_non_leap": 0.07018209004309028,
+  "test_fr6_due_date.py::test_fr6_status_boundary_on_clamped_leap_date": 0.14665843808325008,
+  "test_fr7_mark_paid.py::test_fr7_mark_paid_200_shape": 0.07500364992301911,
+  "test_fr7_mark_paid.py::test_fr7_mark_paid_twice_is_409": 0.2074163020006381,
+  "test_fr7_mark_paid.py::test_fr7_mark_paid_auto_paid_by_books_is_409": 0.15572848898591474,
+  "test_fr7_mark_paid.py::test_fr7_mark_paid_unknown_unit_404": 0.3574377519544214,
+  "test_fr7_mark_paid.py::test_fr7_mark_paid_ungenerated_month_404": 0.08117463800590485,
+  "test_fr7_mark_paid.py::test_fr7_mark_paid_malformed_month_422": 0.07145736995153129,
+  "test_fr7_mark_paid.py::test_fr7_mark_paid_non_integer_unit_id_422": 0.08790645003318787,
+  "test_fr8_no_double_count.py::test_fr8_generate_and_mark_paid_never_change_income": 0.7558866660110652,
+  "test_fr8_no_double_count.py::test_fr8_bulk_avgift_marks_all_betald_without_mark_paid": 0.11412414896767586,
+  "test_p2p_smoke.py::test_p2p_smoke_existing_api_routes": 0.1692731509101577,
+  "test_p2p_smoke.py::test_p2p_smoke_spa_shell_served": 0.06310858100187033,
+  "test_spa_reachability.py::test_spa_reachability_contains_all_pinned_strings": 0.6039681460242718
+ },
+ "sandbox_report": {
+  "exit_code": 0,
+  "tests": [
+   {
+    "nodeid": "test_fr11_reset.py::test_fr11_seed_reset_clears_expected_records",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr11_reset.py::test_fr11_survives_server_restart",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr2_generate.py::test_fr2_generate_first_time_returns_201",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr2_generate.py::test_fr2_get_expected_never_generates",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr2_generate.py::test_fr1_default_amounts_use_rate_43",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr2_generate.py::test_fr1_body_rate_changes_amounts",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr2_generate.py::test_fr2_malformed_month_422",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr2_generate.py::test_fr2_rate_must_be_positive_422",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr2_generate.py::test_fr2_due_day_range_422",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr2_generate.py::test_fr2_month_before_feature_start_404",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr3_e5_units.py::test_fr3_regenerate_completes_the_set_after_a_late_unit",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr3_e5_units.py::test_e5_deleted_unit_expected_records_survive",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr3_e5_units.py::test_e5_unit_referenced_by_books_still_409",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr3_idempotence.py::test_fr3_regenerate_is_200_with_no_duplicates",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr3_idempotence.py::test_fr3_third_run_with_higher_rate_changes_nothing",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_expected.py::test_fr4_exact_shape_order_and_totals",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_expected.py::test_fr4_month_before_feature_start_404",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_expected.py::test_fr4_never_generated_month_404",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_expected.py::test_fr4_missing_or_invalid_month_422",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_expected.py::test_fr4_invalid_as_of_422",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr5_status.py::test_fr5_f\u00f6rfallen_only_strictly_after_due",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr5_status.py::test_fr5_booked_avgift_marks_only_that_unit_betald",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr5_status.py::test_fr5_manual_mark_survives_book_reversal",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr6_due_date.py::test_fr6_leap_year_clamp_2028",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr6_due_date.py::test_fr6_leap_year_clamp_2027_non_leap",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr6_due_date.py::test_fr6_status_boundary_on_clamped_leap_date",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr7_mark_paid.py::test_fr7_mark_paid_200_shape",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr7_mark_paid.py::test_fr7_mark_paid_twice_is_409",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr7_mark_paid.py::test_fr7_mark_paid_auto_paid_by_books_is_409",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr7_mark_paid.py::test_fr7_mark_paid_unknown_unit_404",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr7_mark_paid.py::test_fr7_mark_paid_ungenerated_month_404",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr7_mark_paid.py::test_fr7_mark_paid_malformed_month_422",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr7_mark_paid.py::test_fr7_mark_paid_non_integer_unit_id_422",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr8_no_double_count.py::test_fr8_generate_and_mark_paid_never_change_income",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr8_no_double_count.py::test_fr8_bulk_avgift_marks_all_betald_without_mark_paid",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_p2p_smoke.py::test_p2p_smoke_existing_api_routes",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_p2p_smoke.py::test_p2p_smoke_spa_shell_served",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_spa_reachability.py::test_spa_reachability_contains_all_pinned_strings",
+    "status": "passed",
+    "message": null
+   }
+  ]
+ },
+ "sandbox_report_path": "/home/claudecode/Projekt/workflow-ab-bench/runs/pilot-2026-12-17/T04-A-t1/t1-a1.report.json",
+ "raw_report": "/home/claudecode/Projekt/workflow-ab-bench/runs/pilot-2026-12-17/T04-A-t1/private/t1-a1.raw.json",
+ "attempts": 1,
+ "notes": ""
+}

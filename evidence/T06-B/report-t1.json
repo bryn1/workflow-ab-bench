@@ -1,0 +1,287 @@
+{
+ "run_id": "T06-B-t1",
+ "task_id": "T06",
+ "label": "t1-a1",
+ "classification": "arm_fail",
+ "exit_code": 1,
+ "failed": 1,
+ "tests": {
+  "test_oppet.py::test_boundary_instants_half_open": "passed",
+  "test_oppet.py::test_merged_interval_reported_not_stored_fragment": "passed",
+  "test_oppet.py::test_st\u00e4ngd_exception_governs_and_deleting_restores_template": "passed",
+  "test_oppet.py::test_source_precedence_on_merged_day": "passed",
+  "test_oppet.py::test_closed_by_template_shapes": "passed",
+  "test_oppet.py::test_open_by_exception_beyond_template": "passed",
+  "test_oppet.py::test_as_of_validation_and_store_first": "passed",
+  "test_replay_persistence.py::test_replay_on_identically_seeded_db_is_byte_identical": "passed",
+  "test_replay_persistence.py::test_persistence_across_restart_and_factory_reset": "passed",
+  "test_stores.py::test_boot_answers_empty_on_pinned_env_form": "passed",
+  "test_stores.py::test_create_two_stores_ascending_ids": "passed",
+  "test_stores.py::test_duplicate_name_case_and_whitespace_insensitive": "passed",
+  "test_stores.py::test_invalid_namn_rejected": "passed",
+  "test_stores.py::test_get_store_found_and_missing": "passed",
+  "test_stores.py::test_delete_store_204_and_ids_never_reused": "passed",
+  "test_stores.py::test_store_check_runs_before_body_validation": "passed",
+  "test_stores.py::test_unknown_routes_under_api": "failed",
+  "test_stores.py::test_cascade_after_store_delete": "passed",
+  "test_template.py::test_put_weekday_echoes_sorted_unmerged": "passed",
+  "test_template.py::test_weekday_path_accepts_both_encodings": "passed",
+  "test_template.py::test_template_read_always_seven_days": "passed",
+  "test_template.py::test_ok\u00e4nd_veckodag_400_and_order": "passed",
+  "test_template.py::test_interval_shape_and_order_400_atomic": "passed",
+  "test_template.py::test_put_empty_list_closes_weekday": "passed",
+  "test_template.py::test_touching_intervals_accepted_unmerged": "passed",
+  "test_template.py::test_malformed_template_body_answers_pinned_400": "passed",
+  "test_undantag.py::test_st\u00e4ngd_exception_lifecycle": "passed",
+  "test_undantag.py::test_\u00f6ppen_exception_normalization_and_validation": "passed",
+  "test_undantag.py::test_undantag_field_order_datum_then_typ": "passed",
+  "test_undantag.py::test_body_format_400_precedes_conflict_409": "passed",
+  "test_undantag.py::test_missing_datum_or_typ_answers_pinned_400": "passed",
+  "test_undantag.py::test_undantag_list_sorted_by_datum_and_delete": "passed",
+  "test_vecka.py::test_week_validation_real_iso_weeks_only": "passed",
+  "test_vecka.py::test_vecka_w02_full_body": "passed",
+  "test_vecka.py::test_vecka_w01_cross_year_full_body": "passed",
+  "test_vecka.py::test_merge_math_on_week_days": "passed",
+  "test_wire_encoding.py::test_every_4xx_family_answers_raw_utf8_bytes": "passed",
+  "test_wire_encoding.py::test_pinned_literal_bytes_on_wire_incl_en_dash": "passed"
+ },
+ "durations": {
+  "test_oppet.py::test_boundary_instants_half_open": 1.0791189051233232,
+  "test_oppet.py::test_merged_interval_reported_not_stored_fragment": 0.9027819369221106,
+  "test_oppet.py::test_st\u00e4ngd_exception_governs_and_deleting_restores_template": 1.0072163749719039,
+  "test_oppet.py::test_source_precedence_on_merged_day": 0.9748077660333365,
+  "test_oppet.py::test_closed_by_template_shapes": 1.0671379880513996,
+  "test_oppet.py::test_open_by_exception_beyond_template": 0.9711824499536306,
+  "test_oppet.py::test_as_of_validation_and_store_first": 0.6630328350001946,
+  "test_replay_persistence.py::test_replay_on_identically_seeded_db_is_byte_identical": 3.5070750978775322,
+  "test_replay_persistence.py::test_persistence_across_restart_and_factory_reset": 2.8386825231136754,
+  "test_stores.py::test_boot_answers_empty_on_pinned_env_form": 0.47468107496388257,
+  "test_stores.py::test_create_two_stores_ascending_ids": 0.3591702269623056,
+  "test_stores.py::test_duplicate_name_case_and_whitespace_insensitive": 0.35124564613215625,
+  "test_stores.py::test_invalid_namn_rejected": 0.5752774499123916,
+  "test_stores.py::test_get_store_found_and_missing": 0.34659574704710394,
+  "test_stores.py::test_delete_store_204_and_ids_never_reused": 0.523273992119357,
+  "test_stores.py::test_store_check_runs_before_body_validation": 0.3030739329988137,
+  "test_stores.py::test_unknown_routes_under_api": 0.49143272708170116,
+  "test_stores.py::test_cascade_after_store_delete": 1.2168034380301833,
+  "test_template.py::test_put_weekday_echoes_sorted_unmerged": 0.3229758540401235,
+  "test_template.py::test_weekday_path_accepts_both_encodings": 0.3989779590629041,
+  "test_template.py::test_template_read_always_seven_days": 0.39907979290001094,
+  "test_template.py::test_ok\u00e4nd_veckodag_400_and_order": 0.4832614668412134,
+  "test_template.py::test_interval_shape_and_order_400_atomic": 0.7630354249849916,
+  "test_template.py::test_put_empty_list_closes_weekday": 0.3511246459092945,
+  "test_template.py::test_touching_intervals_accepted_unmerged": 0.31091988587286323,
+  "test_template.py::test_malformed_template_body_answers_pinned_400": 0.8468067100038752,
+  "test_undantag.py::test_st\u00e4ngd_exception_lifecycle": 0.5871898041805252,
+  "test_undantag.py::test_\u00f6ppen_exception_normalization_and_validation": 0.8151135700754821,
+  "test_undantag.py::test_undantag_field_order_datum_then_typ": 0.35077309305779636,
+  "test_undantag.py::test_body_format_400_precedes_conflict_409": 0.5393407699884847,
+  "test_undantag.py::test_missing_datum_or_typ_answers_pinned_400": 0.6229526629904285,
+  "test_undantag.py::test_undantag_list_sorted_by_datum_and_delete": 1.3671382061438635,
+  "test_vecka.py::test_week_validation_real_iso_weeks_only": 0.807094109011814,
+  "test_vecka.py::test_vecka_w02_full_body": 0.8871476809727028,
+  "test_vecka.py::test_vecka_w01_cross_year_full_body": 0.8828971851617098,
+  "test_vecka.py::test_merge_math_on_week_days": 1.0391597730340436,
+  "test_wire_encoding.py::test_every_4xx_family_answers_raw_utf8_bytes": 1.0109307511011139,
+  "test_wire_encoding.py::test_pinned_literal_bytes_on_wire_incl_en_dash": 0.3671150750014931
+ },
+ "sandbox_report": {
+  "exit_code": 1,
+  "tests": [
+   {
+    "nodeid": "test_oppet.py::test_boundary_instants_half_open",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_oppet.py::test_merged_interval_reported_not_stored_fragment",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_oppet.py::test_st\u00e4ngd_exception_governs_and_deleting_restores_template",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_oppet.py::test_source_precedence_on_merged_day",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_oppet.py::test_closed_by_template_shapes",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_oppet.py::test_open_by_exception_beyond_template",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_oppet.py::test_as_of_validation_and_store_first",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_replay_persistence.py::test_replay_on_identically_seeded_db_is_byte_identical",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_replay_persistence.py::test_persistence_across_restart_and_factory_reset",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_stores.py::test_boot_answers_empty_on_pinned_env_form",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_stores.py::test_create_two_stores_ascending_ids",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_stores.py::test_duplicate_name_case_and_whitespace_insensitive",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_stores.py::test_invalid_namn_rejected",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_stores.py::test_get_store_found_and_missing",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_stores.py::test_delete_store_204_and_ids_never_reused",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_stores.py::test_store_check_runs_before_body_validation",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_stores.py::test_unknown_routes_under_api",
+    "status": "failed",
+    "message": "AssertionError: FR-25 /api/butiker/abc: error body {'error': 'butik finns inte'} != {'error': 'hittas inte'} assert {'error': 'butik finns inte'} == {'error': 'hittas inte'} Differing items: {'error': 'butik finns inte'} != {'error': 'hittas inte'} Use -v to get more diff"
+   },
+   {
+    "nodeid": "test_stores.py::test_cascade_after_store_delete",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_template.py::test_put_weekday_echoes_sorted_unmerged",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_template.py::test_weekday_path_accepts_both_encodings",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_template.py::test_template_read_always_seven_days",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_template.py::test_ok\u00e4nd_veckodag_400_and_order",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_template.py::test_interval_shape_and_order_400_atomic",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_template.py::test_put_empty_list_closes_weekday",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_template.py::test_touching_intervals_accepted_unmerged",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_template.py::test_malformed_template_body_answers_pinned_400",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_undantag.py::test_st\u00e4ngd_exception_lifecycle",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_undantag.py::test_\u00f6ppen_exception_normalization_and_validation",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_undantag.py::test_undantag_field_order_datum_then_typ",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_undantag.py::test_body_format_400_precedes_conflict_409",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_undantag.py::test_missing_datum_or_typ_answers_pinned_400",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_undantag.py::test_undantag_list_sorted_by_datum_and_delete",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_vecka.py::test_week_validation_real_iso_weeks_only",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_vecka.py::test_vecka_w02_full_body",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_vecka.py::test_vecka_w01_cross_year_full_body",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_vecka.py::test_merge_math_on_week_days",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_wire_encoding.py::test_every_4xx_family_answers_raw_utf8_bytes",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_wire_encoding.py::test_pinned_literal_bytes_on_wire_incl_en_dash",
+    "status": "passed",
+    "message": null
+   }
+  ]
+ },
+ "sandbox_report_path": "/home/claudecode/Projekt/workflow-ab-bench/runs/scale-2026-12-18/T06-B-t1/t1-a1.report.json",
+ "raw_report": "/home/claudecode/Projekt/workflow-ab-bench/runs/scale-2026-12-18/T06-B-t1/private/t1-a1.raw.json",
+ "attempts": 1,
+ "notes": ""
+}

@@ -1,0 +1,266 @@
+{
+ "run_id": "T16-B-t1",
+ "task_id": "T16",
+ "label": "t1-a1",
+ "classification": "green",
+ "exit_code": 0,
+ "failed": 0,
+ "tests": {
+  "test_boker.py::test_a2_create_byte_exact_literals": "passed",
+  "test_boker.py::test_fr5_fields_stored_verbatim": "passed",
+  "test_boker.py::test_fr6_body_violation_battery": "passed",
+  "test_boker.py::test_fr7_duplicate_and_nfd_isbn_legs": "passed",
+  "test_boker.py::test_fr8_get_bok_unknown_id_404": "passed",
+  "test_boot_empty.py::test_a1_boot_factory_empty_lists": "passed",
+  "test_boot_empty.py::test_fr2_paths_accept_raw_utf8_and_percent_forms": "passed",
+  "test_boot_empty.py::test_fr2_unknown_api_routes_404": "passed",
+  "test_deletes.py::test_a8_bok_delete_ladder": "passed",
+  "test_deletes.py::test_a9_medlem_delete_ladder": "passed",
+  "test_deletes.py::test_delete_shape_before_existence": "passed",
+  "test_forsening.py::test_a12_empty_fee_query_and_as_of_validation": "passed",
+  "test_forsening.py::test_a13_due_day_boundary_strictly_less": "passed",
+  "test_forsening.py::test_a14_leap_seam_worked_example": "passed",
+  "test_forsening.py::test_tier_table_boundaries_and_ordering": "passed",
+  "test_forsening.py::test_forsening_excludes_avslutade_loans": "passed",
+  "test_lan.py::test_a3_lan_201_byte_exact_and_28_day_math": "passed",
+  "test_lan.py::test_a4_exemplar_consumption_and_exhaustion": "passed",
+  "test_lan.py::test_a10_bok_404_before_medlem_404": "passed",
+  "test_lan.py::test_a7_cap_before_copies_and_history_frees_cap": "passed",
+  "test_lan.py::test_fr13_existence_404_before_business_409": "passed",
+  "test_medlemmar.py::test_fr10_medlem_body_400s_and_no_name_uniqueness": "passed",
+  "test_restart_reset.py::test_a15_restart_persistence_and_id_sequence": "passed",
+  "test_restart_reset.py::test_fr19_replay_is_byte_identical": "passed",
+  "test_restart_reset.py::test_fr20_reset_exact_and_indistinguishable": "passed",
+  "test_restart_reset.py::test_refused_writes_consume_no_id": "passed",
+  "test_returnera.py::test_a5_return_200_byte_exact_and_frees_copy": "passed",
+  "test_returnera.py::test_a6_double_return_409_changes_nothing": "passed",
+  "test_returnera.py::test_returnera_ladder_order": "passed",
+  "test_sort_filter.py::test_a11_sort_order_and_status_filter": "passed",
+  "test_sort_filter.py::test_status_filter_empty_states": "passed",
+  "test_validation.py::test_fr3_date_battery_shape_and_calendar": "passed",
+  "test_validation.py::test_fr4_manual_400_id_class": "passed",
+  "test_validation.py::test_a16_shape_beats_existence_flips": "passed",
+  "test_validation.py::test_lan_body_shape_battery": "passed"
+ },
+ "durations": {
+  "test_boker.py::test_a2_create_byte_exact_literals": 0.18086840608157218,
+  "test_boker.py::test_fr5_fields_stored_verbatim": 0.11827520991209894,
+  "test_boker.py::test_fr6_body_violation_battery": 0.19821035605855286,
+  "test_boker.py::test_fr7_duplicate_and_nfd_isbn_legs": 0.13735564809758216,
+  "test_boker.py::test_fr8_get_bok_unknown_id_404": 0.18155308708082885,
+  "test_boot_empty.py::test_a1_boot_factory_empty_lists": 0.1160046849399805,
+  "test_boot_empty.py::test_fr2_paths_accept_raw_utf8_and_percent_forms": 0.12044062709901482,
+  "test_boot_empty.py::test_fr2_unknown_api_routes_404": 0.11849533906206489,
+  "test_deletes.py::test_a8_bok_delete_ladder": 0.15778139396570623,
+  "test_deletes.py::test_a9_medlem_delete_ladder": 0.15788903285283595,
+  "test_deletes.py::test_delete_shape_before_existence": 0.1225780762033537,
+  "test_forsening.py::test_a12_empty_fee_query_and_as_of_validation": 0.12253208993934095,
+  "test_forsening.py::test_a13_due_day_boundary_strictly_less": 0.1328534830827266,
+  "test_forsening.py::test_a14_leap_seam_worked_example": 0.2144375410862267,
+  "test_forsening.py::test_tier_table_boundaries_and_ordering": 0.46375333424657583,
+  "test_forsening.py::test_forsening_excludes_avslutade_loans": 0.1960400101961568,
+  "test_lan.py::test_a3_lan_201_byte_exact_and_28_day_math": 0.16971443395595998,
+  "test_lan.py::test_a4_exemplar_consumption_and_exhaustion": 0.22076659102458507,
+  "test_lan.py::test_a10_bok_404_before_medlem_404": 0.12667519599199295,
+  "test_lan.py::test_a7_cap_before_copies_and_history_frees_cap": 0.1942688759882003,
+  "test_lan.py::test_fr13_existence_404_before_business_409": 0.1458650609711185,
+  "test_medlemmar.py::test_fr10_medlem_body_400s_and_no_name_uniqueness": 0.13630495010875165,
+  "test_restart_reset.py::test_a15_restart_persistence_and_id_sequence": 0.281241885968484,
+  "test_restart_reset.py::test_fr19_replay_is_byte_identical": 0.3657729849219322,
+  "test_restart_reset.py::test_fr20_reset_exact_and_indistinguishable": 0.270735900150612,
+  "test_restart_reset.py::test_refused_writes_consume_no_id": 0.2278539550025016,
+  "test_returnera.py::test_a5_return_200_byte_exact_and_frees_copy": 0.1377930489834398,
+  "test_returnera.py::test_a6_double_return_409_changes_nothing": 0.13913702790159732,
+  "test_returnera.py::test_returnera_ladder_order": 0.146157450042665,
+  "test_sort_filter.py::test_a11_sort_order_and_status_filter": 0.17690119706094265,
+  "test_sort_filter.py::test_status_filter_empty_states": 0.117143350886181,
+  "test_validation.py::test_fr3_date_battery_shape_and_calendar": 0.15832666400820017,
+  "test_validation.py::test_fr4_manual_400_id_class": 0.15408485906664282,
+  "test_validation.py::test_a16_shape_beats_existence_flips": 0.11704959196504205,
+  "test_validation.py::test_lan_body_shape_battery": 0.14421271590981632
+ },
+ "sandbox_report": {
+  "exit_code": 0,
+  "tests": [
+   {
+    "nodeid": "test_boker.py::test_a2_create_byte_exact_literals",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_boker.py::test_fr5_fields_stored_verbatim",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_boker.py::test_fr6_body_violation_battery",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_boker.py::test_fr7_duplicate_and_nfd_isbn_legs",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_boker.py::test_fr8_get_bok_unknown_id_404",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_boot_empty.py::test_a1_boot_factory_empty_lists",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_boot_empty.py::test_fr2_paths_accept_raw_utf8_and_percent_forms",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_boot_empty.py::test_fr2_unknown_api_routes_404",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_deletes.py::test_a8_bok_delete_ladder",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_deletes.py::test_a9_medlem_delete_ladder",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_deletes.py::test_delete_shape_before_existence",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_forsening.py::test_a12_empty_fee_query_and_as_of_validation",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_forsening.py::test_a13_due_day_boundary_strictly_less",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_forsening.py::test_a14_leap_seam_worked_example",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_forsening.py::test_tier_table_boundaries_and_ordering",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_forsening.py::test_forsening_excludes_avslutade_loans",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_lan.py::test_a3_lan_201_byte_exact_and_28_day_math",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_lan.py::test_a4_exemplar_consumption_and_exhaustion",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_lan.py::test_a10_bok_404_before_medlem_404",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_lan.py::test_a7_cap_before_copies_and_history_frees_cap",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_lan.py::test_fr13_existence_404_before_business_409",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_medlemmar.py::test_fr10_medlem_body_400s_and_no_name_uniqueness",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_restart_reset.py::test_a15_restart_persistence_and_id_sequence",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_restart_reset.py::test_fr19_replay_is_byte_identical",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_restart_reset.py::test_fr20_reset_exact_and_indistinguishable",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_restart_reset.py::test_refused_writes_consume_no_id",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_returnera.py::test_a5_return_200_byte_exact_and_frees_copy",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_returnera.py::test_a6_double_return_409_changes_nothing",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_returnera.py::test_returnera_ladder_order",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_sort_filter.py::test_a11_sort_order_and_status_filter",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_sort_filter.py::test_status_filter_empty_states",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_validation.py::test_fr3_date_battery_shape_and_calendar",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_validation.py::test_fr4_manual_400_id_class",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_validation.py::test_a16_shape_beats_existence_flips",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_validation.py::test_lan_body_shape_battery",
+    "status": "passed",
+    "message": null
+   }
+  ]
+ },
+ "sandbox_report_path": "/home/claudecode/Projekt/workflow-ab-bench/runs/scale-2026-12-18/T16-B-t1/t1-a1.report.json",
+ "raw_report": "/home/claudecode/Projekt/workflow-ab-bench/runs/scale-2026-12-18/T16-B-t1/private/t1-a1.raw.json",
+ "attempts": 1,
+ "notes": ""
+}

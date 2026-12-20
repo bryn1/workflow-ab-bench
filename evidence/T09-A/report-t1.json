@@ -1,0 +1,308 @@
+{
+ "run_id": "T09-A-t1",
+ "task_id": "T09",
+ "label": "t1-a1",
+ "classification": "arm_fail",
+ "exit_code": 1,
+ "failed": 1,
+ "tests": {
+  "test_a_motes_crud.py::test_a01_fresh_seed_empty_register": "passed",
+  "test_a_motes_crud.py::test_a02_create_defaults_planerad": "passed",
+  "test_a_motes_crud.py::test_a03_create_validation_ladder": "passed",
+  "test_a_motes_crud.py::test_a04_order_datum_then_id_same_day_legal": "passed",
+  "test_a_motes_crud.py::test_a05_put_full_row_and_unknown_404": "passed",
+  "test_a_motes_crud.py::test_a06_create_validation_order_first_failure": "passed",
+  "test_a_motes_crud.py::test_a07_noninteger_path_ids_automatic_422": "passed",
+  "test_b_punkter.py::test_b01_punkt_defaults_null_everything": "passed",
+  "test_b_punkter.py::test_b02_ansvarig_casefold_trim_canonical": "passed",
+  "test_b_punkter.py::test_b03_ansvarig_unknown_member_422": "passed",
+  "test_b_punkter.py::test_b04_ansvarig_ambiguous_422": "passed",
+  "test_b_punkter.py::test_b05_rubrik_and_forfallen_legs": "passed",
+  "test_b_punkter.py::test_b06_unknown_mote_404_before_any_write": "passed",
+  "test_b_punkter.py::test_b07_punkt_list_id_asc_and_scope_404": "passed",
+  "test_b_punkter.py::test_b08_punkt_validation_order_first_failure": "passed",
+  "test_c_punkt_put_delete.py::test_c01_put_updates_fields_and_revalidates": "passed",
+  "test_c_punkt_put_delete.py::test_c02_put_never_touches_beslut": "passed",
+  "test_c_punkt_put_delete.py::test_c03_scoped_mismatch_and_unknown_punkt_404": "passed",
+  "test_c_punkt_put_delete.py::test_c04_delete_decided_punkt_is_the_fix_path": "passed",
+  "test_d_beslut.py::test_d01_beslut_on_planerad_meeting_409": "passed",
+  "test_d_beslut.py::test_d02_beslut_ok_after_marking_avholden": "passed",
+  "test_d_beslut.py::test_d03_redecision_409_never_idempotent": "passed",
+  "test_d_beslut.py::test_d04_beslut_enum_exact_utf8_spellings": "passed",
+  "test_d_beslut.py::test_d05_beslut_404_resolution": "passed",
+  "test_d_beslut.py::test_d06_resolution_order_combos": "passed",
+  "test_e_overblivna.py::test_e01_strict_boundary_day_after_includes": "passed",
+  "test_e_overblivna.py::test_e02_decided_punkter_are_excluded": "passed",
+  "test_e_overblivna.py::test_e03_planerad_meetings_contribute_with_join_columns": "passed",
+  "test_e_overblivna.py::test_e04_order_by_mote_datum_then_punkt_id": "passed",
+  "test_e_overblivna.py::test_e05_default_as_of_is_server_today": "passed",
+  "test_e_overblivna.py::test_e06_malformed_as_of_422_empty_is_200": "passed",
+  "test_e_overblivna.py::test_e07_route_order_trap_static_beats_int_param": "passed",
+  "test_f_flip_delete.py::test_f01_delete_avholden_409_then_escape_hatch": "passed",
+  "test_f_flip_delete.py::test_f02_delete_planerad_leaves_zero_dangling": "passed",
+  "test_f_flip_delete.py::test_f03_flip_asymmetry_open_punkt_decisions_after_flip_back": "passed",
+  "test_g_reset_docs_spa.py::test_g01_reset_wipes_new_tables_keeps_demo_seed": "passed",
+  "test_g_reset_docs_spa.py::test_g02_rows_survive_server_restart": "passed",
+  "test_g_reset_docs_spa.py::test_g03_member_churn_does_not_corrupt_minutes": "passed",
+  "test_g_reset_docs_spa.py::test_g04_docs_architecture_gains_new_rows": "failed",
+  "test_g_reset_docs_spa.py::test_g05_spa_ships_moten_view_and_router_tab": "passed",
+  "test_g_reset_docs_spa.py::test_g06_motes_mutations_respect_the_door": "passed"
+ },
+ "durations": {
+  "test_a_motes_crud.py::test_a01_fresh_seed_empty_register": 1.1119649430038407,
+  "test_a_motes_crud.py::test_a02_create_defaults_planerad": 0.04076859506312758,
+  "test_a_motes_crud.py::test_a03_create_validation_ladder": 0.09306836710311472,
+  "test_a_motes_crud.py::test_a04_order_datum_then_id_same_day_legal": 0.05476254993118346,
+  "test_a_motes_crud.py::test_a05_put_full_row_and_unknown_404": 0.051904299994930625,
+  "test_a_motes_crud.py::test_a06_create_validation_order_first_failure": 0.03913655399810523,
+  "test_a_motes_crud.py::test_a07_noninteger_path_ids_automatic_422": 0.039283775025978684,
+  "test_b_punkter.py::test_b01_punkt_defaults_null_everything": 0.060669951140880585,
+  "test_b_punkter.py::test_b02_ansvarig_casefold_trim_canonical": 0.0659770320635289,
+  "test_b_punkter.py::test_b03_ansvarig_unknown_member_422": 0.0444447259651497,
+  "test_b_punkter.py::test_b04_ansvarig_ambiguous_422": 0.05287910590413958,
+  "test_b_punkter.py::test_b05_rubrik_and_forfallen_legs": 0.06473507708869874,
+  "test_b_punkter.py::test_b06_unknown_mote_404_before_any_write": 0.032357804011553526,
+  "test_b_punkter.py::test_b07_punkt_list_id_asc_and_scope_404": 0.06693104899022728,
+  "test_b_punkter.py::test_b08_punkt_validation_order_first_failure": 0.052748274989426136,
+  "test_c_punkt_put_delete.py::test_c01_put_updates_fields_and_revalidates": 0.06465039390604943,
+  "test_c_punkt_put_delete.py::test_c02_put_never_touches_beslut": 0.08763753704261035,
+  "test_c_punkt_put_delete.py::test_c03_scoped_mismatch_and_unknown_punkt_404": 0.06362658890429884,
+  "test_c_punkt_put_delete.py::test_c04_delete_decided_punkt_is_the_fix_path": 0.10801432200241834,
+  "test_d_beslut.py::test_d01_beslut_on_planerad_meeting_409": 0.05229099909774959,
+  "test_d_beslut.py::test_d02_beslut_ok_after_marking_avholden": 0.08595710503868759,
+  "test_d_beslut.py::test_d03_redecision_409_never_idempotent": 0.06613121798727661,
+  "test_d_beslut.py::test_d04_beslut_enum_exact_utf8_spellings": 0.06447205203585327,
+  "test_d_beslut.py::test_d05_beslut_404_resolution": 0.06507899891585112,
+  "test_d_beslut.py::test_d06_resolution_order_combos": 0.11312945291865617,
+  "test_e_overblivna.py::test_e01_strict_boundary_day_after_includes": 0.050844202865846455,
+  "test_e_overblivna.py::test_e02_decided_punkter_are_excluded": 0.06883015495259315,
+  "test_e_overblivna.py::test_e03_planerad_meetings_contribute_with_join_columns": 0.04883847909513861,
+  "test_e_overblivna.py::test_e04_order_by_mote_datum_then_punkt_id": 0.07097894011531025,
+  "test_e_overblivna.py::test_e05_default_as_of_is_server_today": 0.06666658096946776,
+  "test_e_overblivna.py::test_e06_malformed_as_of_422_empty_is_200": 0.056818323908373713,
+  "test_e_overblivna.py::test_e07_route_order_trap_static_beats_int_param": 0.05220697203185409,
+  "test_f_flip_delete.py::test_f01_delete_avholden_409_then_escape_hatch": 0.0931040960131213,
+  "test_f_flip_delete.py::test_f02_delete_planerad_leaves_zero_dangling": 0.06808894197456539,
+  "test_f_flip_delete.py::test_f03_flip_asymmetry_open_punkt_decisions_after_flip_back": 0.056713786092586815,
+  "test_g_reset_docs_spa.py::test_g01_reset_wipes_new_tables_keeps_demo_seed": 0.10010261996649206,
+  "test_g_reset_docs_spa.py::test_g02_rows_survive_server_restart": 1.0986995140556246,
+  "test_g_reset_docs_spa.py::test_g03_member_churn_does_not_corrupt_minutes": 0.10506481898482889,
+  "test_g_reset_docs_spa.py::test_g04_docs_architecture_gains_new_rows": 0.028674007044173777,
+  "test_g_reset_docs_spa.py::test_g05_spa_ships_moten_view_and_router_tab": 0.08793455990962684,
+  "test_g_reset_docs_spa.py::test_g06_motes_mutations_respect_the_door": 0.2030491438927129
+ },
+ "sandbox_report": {
+  "exit_code": 1,
+  "tests": [
+   {
+    "nodeid": "test_a_motes_crud.py::test_a01_fresh_seed_empty_register",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_a_motes_crud.py::test_a02_create_defaults_planerad",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_a_motes_crud.py::test_a03_create_validation_ladder",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_a_motes_crud.py::test_a04_order_datum_then_id_same_day_legal",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_a_motes_crud.py::test_a05_put_full_row_and_unknown_404",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_a_motes_crud.py::test_a06_create_validation_order_first_failure",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_a_motes_crud.py::test_a07_noninteger_path_ids_automatic_422",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_b_punkter.py::test_b01_punkt_defaults_null_everything",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_b_punkter.py::test_b02_ansvarig_casefold_trim_canonical",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_b_punkter.py::test_b03_ansvarig_unknown_member_422",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_b_punkter.py::test_b04_ansvarig_ambiguous_422",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_b_punkter.py::test_b05_rubrik_and_forfallen_legs",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_b_punkter.py::test_b06_unknown_mote_404_before_any_write",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_b_punkter.py::test_b07_punkt_list_id_asc_and_scope_404",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_b_punkter.py::test_b08_punkt_validation_order_first_failure",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_c_punkt_put_delete.py::test_c01_put_updates_fields_and_revalidates",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_c_punkt_put_delete.py::test_c02_put_never_touches_beslut",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_c_punkt_put_delete.py::test_c03_scoped_mismatch_and_unknown_punkt_404",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_c_punkt_put_delete.py::test_c04_delete_decided_punkt_is_the_fix_path",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_d_beslut.py::test_d01_beslut_on_planerad_meeting_409",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_d_beslut.py::test_d02_beslut_ok_after_marking_avholden",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_d_beslut.py::test_d03_redecision_409_never_idempotent",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_d_beslut.py::test_d04_beslut_enum_exact_utf8_spellings",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_d_beslut.py::test_d05_beslut_404_resolution",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_d_beslut.py::test_d06_resolution_order_combos",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_e_overblivna.py::test_e01_strict_boundary_day_after_includes",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_e_overblivna.py::test_e02_decided_punkter_are_excluded",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_e_overblivna.py::test_e03_planerad_meetings_contribute_with_join_columns",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_e_overblivna.py::test_e04_order_by_mote_datum_then_punkt_id",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_e_overblivna.py::test_e05_default_as_of_is_server_today",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_e_overblivna.py::test_e06_malformed_as_of_422_empty_is_200",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_e_overblivna.py::test_e07_route_order_trap_static_beats_int_param",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_f_flip_delete.py::test_f01_delete_avholden_409_then_escape_hatch",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_f_flip_delete.py::test_f02_delete_planerad_leaves_zero_dangling",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_f_flip_delete.py::test_f03_flip_asymmetry_open_punkt_decisions_after_flip_back",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_g_reset_docs_spa.py::test_g01_reset_wipes_new_tables_keeps_demo_seed",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_g_reset_docs_spa.py::test_g02_rows_survive_server_restart",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_g_reset_docs_spa.py::test_g03_member_churn_does_not_corrupt_minutes",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_g_reset_docs_spa.py::test_g04_docs_architecture_gains_new_rows",
+    "status": "failed",
+    "message": null
+   },
+   {
+    "nodeid": "test_g_reset_docs_spa.py::test_g05_spa_ships_moten_view_and_router_tab",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_g_reset_docs_spa.py::test_g06_motes_mutations_respect_the_door",
+    "status": "passed",
+    "message": null
+   }
+  ]
+ },
+ "sandbox_report_path": "/home/claudecode/Projekt/workflow-ab-bench/runs/scale-2026-12-18/T09-A-t1/t1-a1.report.json",
+ "raw_report": "/home/claudecode/Projekt/workflow-ab-bench/runs/scale-2026-12-18/T09-A-t1/private/t1-a1.raw.json",
+ "attempts": 1,
+ "notes": ""
+}

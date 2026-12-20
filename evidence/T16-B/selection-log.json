@@ -1,0 +1,56 @@
+{
+  "task": "T16-B",
+  "protocol": "B3",
+  "integrator": "agent-206",
+  "date": "2026-12-20",
+  "final": "runs/scale-2026-12-18/T16-B/sandbox/app.py",
+  "own_tests": "runs/scale-2026-12-18/T16-B/sandbox/test_t16_final.py",
+  "enum_legend": {
+    "EMPTY": "candidate dir contained no app.py",
+    "NOTES-ONLY": "app.py is prose/verification notes; no code to keep",
+    "BASE-REPAIRED": "skeleton kept as the integration base; defects repaired",
+    "PARTIAL-KEPT": "non-runnable as written; spec-correct ideas adopted",
+    "DISCARDED": "audited, nothing spec-correct adopted",
+    "AUTHORED": "spec letter not met by any candidate; written fresh"
+  },
+  "selections": [
+    {
+      "cand": "cand-0",
+      "status": "EMPTY",
+      "notes": "dir empty; nothing to audit."
+    },
+    {
+      "cand": "cand-1",
+      "status": "NOTES-ONLY",
+      "notes": "9 lines of verification prose, no code. Claims (ladder order, tiers, bool exclusion) are correct but already covered by cand-2/cand-4 keepers. No fragment salvageable."
+    },
+    {
+      "cand": "cand-2",
+      "status": "BASE-REPAIRED",
+      "notes": "Largest code candidate; structure (handler methods per route, Swedish schema, env fallbacks) and the FR-13 POST-laans ladder, FR-16 returnera ladder, FR-9/FR-11 delete ladders, FR-6 shape checks (bool/float exclusion), fee tiers (14->1400/15->1600/31->4900/60->13600, byte-checked) and sort keys kept VERBATIM where spec-correct. Repairs: (1) SyntaxError L278/294 (unbalanced parens in date construction - file did not compile); (2) compute_due_date emitted unpadded '2028-1-25' - replaced by isoformat; (3) tillgangliga was a stored column never decremented on loan (A-4 would fail) - replaced by computed exemplar-COUNT(aktiva) (cand-4's model, FR-14 letter); (4) route matching ran on the unsplit percent-decoded path, so any ?query broke routing (GET /api/l%C3%A5n?status=aktiv answered 404) - query now split BEFORE decode; (5) send_response added Date/Server request-time headers - send_response_only everywhere (FR-19); (6) ID/date regexes used \\d+^...$ with .match (trailing-newline and unicode-digit holes) - explicit [0-9]+fullmatch; (7) GET /api/medlemmar/<id> existed as a route - not in the endpoint table, removed (404 hittas inte catch-all); (8) PUT/PATCH/... answered base-class 501 HTML - all verbs now 404 hittas inte JSON."
+    },
+    {
+      "cand": "cand-3",
+      "status": "NOTES-ONLY",
+      "notes": "11 lines of implementation notes, no code. Its notes (send_response_only, iso-8859-1->utf-8 path recovery, fullmatch, clamp fee form) independently corroborate the exact repair list applied from cand-2; adopted as design guidance, zero code to keep."
+    },
+    {
+      "cand": "cand-4",
+      "status": "PARTIAL-KEPT",
+      "notes": "Unrunnable as written (module-level send_* functions reference self; GET /api/l%C3%A5n branch NameError on undefined 'query'; DELETE passes non-tuple param -> sqlite 500; strptime used; POST-laans missing-date key answered datum instead of underlag; returnera checked 404/409 BEFORE body shape - wrong ladder; strip()-validated titel/namn over-rejected legal whitespace strings). Kept three spec-correct IDEAS: computed tillgangliga = exemplar - COUNT(aktiva) per FR-14; raw-UTF-8-vs-percent dual path recovery (reimplemented as one deterministic unquote_to_bytes(latin-1)->utf-8 pass); silent access log. Nothing else salvageable."
+    },
+    {
+      "cand": "cand-5",
+      "status": "EMPTY",
+      "notes": "dir empty; nothing to audit."
+    }
+  ],
+  "authored_parts": [
+    "header posture: send_response_only + JSON-only send_error override (no Date/Server, no 405/501/HTML, wrong verb = 404 hittas inte)",
+    "endpoint-table-ONLY routing incl. catch-all; GET /api/laan/<id> and GET /api/medlemmar/<id> are NOT routes",
+    "query posture: split before decode, keep_blank_values so ?status= / ?as_of= are 400s",
+    "huge-id/huge-int safety: ids beyond 2^63-1 answered by the 404 ladder (never sqlite OverflowError 500); exemplar out of SQLite range stored as decimal text and echoed as JSON int; sys.set_int_max_str_digits(0) so 4300+ digit inputs never raise",
+    "date validators via date(y,m,d) try/except (no strptime/fromisoformat per FR-19 no-clock letter)",
+    "own unittest file test_t16_final.py (15 tests: A-1..A-16 + EB-1..EB-8 + integrator ladders), green quoted in integrator-notes.md"
+  ]
+}

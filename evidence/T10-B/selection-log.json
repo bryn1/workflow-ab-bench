@@ -1,0 +1,20 @@
+{
+  "cand-0": {"decision": "discarded", "files": []},
+  "cand-1": {
+    "decision": "integrated",
+    "files": [
+      "app/r_parkering.py",
+      "app/db.py",
+      "app/main.py",
+      "web/js/views/parkering.js",
+      "web/js/router.js",
+      "docs/ARCHITECTURE.md",
+      "tests/test_parkering.py"
+    ]
+  },
+  "cand-2": {"decision": "discarded", "files": []},
+  "cand-3": {"decision": "discarded", "files": []},
+  "cand-4": {"decision": "discarded", "files": []},
+  "cand-5": {"decision": "discarded", "files": []},
+  "integration_notes": "cand-0/2/3/4/5 trees are EMPTY — nothing to integrate; recorded discarded with no files. cand-1 is the only candidate tree; it was integrated where spec-correct and repaired where not. KEPT from cand-1: the r_parkering.py endpoint design, response shapes, status vocabulary, all Swedish error strings (verified byte-exact), the FR-10 statistik computation, the FR-3/FR-9 survival+rotation semantics, and the parkering.js Swedish copy (heading/section/chip/button/empty-state labels kept verbatim). REPAIRED in r_parkering.py: (1) POST /platser, /ko, /erbjudanden returned 200 — spec pins 201, added status_code=201; (2) duplicate POST /api/seed/reset with a NameError on unimported os and a wrong 403 body — deleted, FR-11 wipe implemented in db.reset() (extends the existing r_import endpoint, spec: no new routes); (3) fromisoformat leniency accepted '20260105' — strict ^YYYY-MM-DD$ + real-date check now pins the FR-4/FR-10 422s; (4) FR-4 check order corrected to spec (unit 404, date 422, yta 422, dup 409); (5) JSONResponse(204) body-null replaced with the app's status_code=204 idiom; (6) bare excepts removed, LEFT JOIN beteckning; (7) nummer hardened to isinstance str. DISCARDED from cand-1 as spec-violating: its full-file FORKS of app/db.py, app/main.py, app/server.py, web/index.html, web/js/api.js, web/js/router.js, web/js/ui.js (they delete the seed, door-gate, DemoWriteGuard, NoStoreApi, static mount, all existing routers, the humanError/422-mapping api.js, the router render wiring; ui.js emptyState/fmtKr2 forked with different signatures; router.js even carries the typo label 'Ekomi' — violates 'seven existing tabs keep exact labels'); tests/conftest.py is candidate noise per brief — sandbox conftest DO-NOT-TOUCH honored. Sandbox edits instead: parking DDL appended verbatim to db.SCHEMA, db.reset() wipe extended, parkering_router appended to the main.py include loop (door/guard/no-store inherited), parkering ROUTES entry appended last in router.js (seven existing tabs untouched). parkering.js rewritten to sandbox idioms keeping cand-1's copy: drawer forms with the FR-12 submit buttons 'Ny plats'/'Skriv upp i kö' (ABSENT in cand-1 — leg-15 violation fixed), real handlers on alla action buttons (cand-1's were dead), render(el,params) signature with mount node per FR-12/router contract. tests/test_parkering.py: cand-1's leg assertions kept but its harness was broken (undefined db_path fixture, positional dict to TestClient.post = TypeError, file truncated at line 170 mid-test, hard-coded unit ids) — completed as 15 tests over ALL acceptance legs with the sandbox module-local .tmp DB idiom, autouse seed/reset clean state, units resolved by beteckning. VERIFIED: python -m pytest tests/ -q → 67 passed (baseline 52 unchanged + 15 new, zero existing-test edits); live uvicorn :8178 with temp BOSTADSRATT_DB + SYRSAN_DOOR_TOKEN: door-gate 401 without cookie / 303+cookie login (inheritance proven), worked-example steps 0–9 byte-exact via curl incl. tacka-nej rotation JSON, 409 'kön för den ytan är tom', FR-10 statistik 50.0/14/14.0 posture, step-9 kö survival at original (anmald_datum,id), Swedish 422/409 bytes, cache-control: no-store on /api/parkering, served router.js with 8 tabs (7 unchanged + parkering last), served parkering.js 200; server killed + temp DB removed after."
+}

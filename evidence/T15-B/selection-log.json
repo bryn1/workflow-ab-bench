@@ -1,0 +1,38 @@
+{
+  "task": "T15 Kassan, Arm-B integrator (protocol B3)",
+  "date": "2026-12-20",
+  "final": "runs/scale-2026-12-18/T15-B/sandbox/app.py",
+  "final_tests": "runs/scale-2026-12-18/T15-B/sandbox/test_kassan.py",
+  "candidates": [
+    {"id": "cand-0", "verdict": "empty", "bytes": 0, "note": "directory empty, no file"},
+    {"id": "cand-1", "verdict": "rejected-stub", "bytes": 1364, "note": "markdown prose claiming a contract posture, zero code lines; kept nothing"},
+    {"id": "cand-2", "verdict": "kept-fragments", "bytes": 12213, "note": "real code, sound domain posture, but FATAL: dispatch calls self.reg.rows_as_json() while rows_as_json is defined on the Handler -> AttributeError on GET /api/kvitton, the readiness route; nothing ever boots ready. Also: no unknown-verb catch-all (stdlib 501 HTML), unhandled exceptions drop the connection, huge-id sqlite bind OverflowError, no DB parent dir creation. KEPT: its Python-side aggregation-over-rows-in-id-order posture for dagsslut/kassan/refund-net (cand-5 used SQL SUM which raises 'integer overflow' on legitimate int64 sums)."},
+    {"id": "cand-3", "verdict": "empty", "bytes": 0, "note": "directory empty, no file"},
+    {"id": "cand-4", "verdict": "empty", "bytes": 0, "note": "directory empty, no file"},
+    {"id": "cand-5", "verdict": "base", "bytes": 16739, "note": "largest and strongest: FR-10 ladder exact 0-1-2-3-4-5-6 first-failure-alone; all 8 pinned strings byte-exact NFC via \\u-escapes (51-byte check-6 hex verified); anchored-regex fullmatch routing (trailing slashes 404); bool/float excluded from belopp; strict < monotonicity; running net (E3 trap correct); COALESCE(MAX(id),0)+1 not AUTOINCREMENT; ts[:10] day key; no clock/random/normalize; ThreadingHTTPServer + lock + per-request sqlite conn + JSON 500 wrapper; keep-alive-safe body reads."}
+  ],
+  "repairs": [
+    "unknown-verb catch-all: Handler.__getattr__ maps do_<ANY> to the 404 JSON seam; cand-5 left verbs outside its defined set to the stdlib 501 HTML (FR-3 violation: no HTML/501 ever)",
+    "huge-id 500 trap: GET /api/kvitton/<id> with id > 2**63-1 crashed the sqlite int binding -> JSON 500 on cand-5; now answered 404 before touching storage (spec: matches [1-9][0-9]* and names no row -> 404)",
+    "huge-belopp 500 trap: belopp_ore > 2**63-1 (SQLite INTEGER domain) crashed the INSERT bind -> 500; now check 2 answers its pinned 400. RECORDED CHOICE: the spec pins >= 1 but no upper bound; rejecting with the pinned check-2 400 keeps every stored row an INTEGER (FR-4 storage letter) and never a 500; an alternative TEXT-storage was rejected because it violates FR-4's storage letter and breaks SQL-free exactness claims",
+    "SQL SUM integer-overflow: cand-5 computed dagsslut/kassan/refund-net via SQL SUM; SQLite raises 'integer overflow' when legitimate int64 rows sum past int64 -> 500; replaced with cand-2's Python integer walk over rows fetched ORDER BY id (arbitrary precision, exact always)",
+    "next-id +1 moved from SQL to Python: SELECT COALESCE(MAX(id),0) then +1 in Python, so the increment itself can never hit SQL overflow; semantics unchanged (COALESCE posture, no AUTOINCREMENT, no dead counter)"
+  ],
+  "postures": {
+    "empty-object": "FR-10 check 0 letter: it owns 'not parseable JSON, or parses to a NON-OBJECT (array/scalar/empty)'. Parsed {} IS an object -> check 1 (missing typ) owns it; empty body/array/scalar/unparseable -> kroppen 400. Both kept candidates already behaved this way; spec letter supports it.",
+    "head": "do_HEAD answers 404 status with correct Content-Length but no body (HTTP forbids HEAD bodies; the suite's client could not read one anyway); every other verb gets the full 404 JSON body.",
+    "id-coalesce": "COALESCE(MAX(id),0)+1 computed from the row set at insert time: refused POSTs consume no id; restart continues max+1; DELETE-all (reset or file wipe) restarts at 1 (FR-14 a-d)."
+  },
+  "authored": [
+    "Handler.__getattr__ catch-all seam (repair 1)",
+    "INT64_MAX domain guard in is_ore and domain_get_row (repairs 2-3)",
+    "domain_* split: full Python-aggregation implementations of day net, dagsslut, kassan over ORDER BY id rows (repairs 4-5, kept from cand-2's posture, rewritten)",
+    "test_kassan.py: 19 tests, integrator-owned, drives real subprocess + raw HTTP bytes; planted-bad run proves sensitivity (gross-vs-net mutation -> 1 FAIL)"
+  ],
+  "verification": {
+    "unittest": "Ran 19 tests in 1.104s OK",
+    "replay": "all 24 worked-example steps green; ids [1..11] after step 22; restart byte-identical; id 12 after restart; reset -> id 1; dagsslut 36049 / 9576,9575,1 / 500,500,0 + empty-day zeros; kassan {10001,7,4} -> {10001,8,4}",
+    "check6_bytes": "51-byte NFC hex verified embedded in the raw 409 body, no cc 88 anywhere",
+    "cleanup": "held pids 155544/157478/157517 killed; /tmp/t15b-replay.db rm; scratch redgate rm; __pycache__ rm"
+  }
+}

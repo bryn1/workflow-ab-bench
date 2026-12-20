@@ -1,0 +1,266 @@
+{
+ "run_id": "T08-A-t1",
+ "task_id": "T08",
+ "label": "t1-a1",
+ "classification": "green",
+ "exit_code": 0,
+ "failed": 0,
+ "tests": {
+  "test_a_articles.py::test_factory_empty_reads": "passed",
+  "test_a_articles.py::test_create_articles_shape_and_ids": "passed",
+  "test_a_articles.py::test_duplicate_name_409_name_equivalence": "passed",
+  "test_a_articles.py::test_article_validation_400_creates_nothing": "passed",
+  "test_b_batches_lager.py::test_batch_create_echo": "passed",
+  "test_b_batches_lager.py::test_lager_sort_remaining_empty_and_404": "passed",
+  "test_b_batches_lager.py::test_batch_antal_validation": "passed",
+  "test_b_batches_lager.py::test_batch_money_format": "passed",
+  "test_b_batches_lager.py::test_batch_date_validation": "passed",
+  "test_b_batches_lager.py::test_batch_unknown_article_404_and_400_precedence": "passed",
+  "test_c_shipments_fifo.py::test_eb1_same_datum_tie_insertion_order": "passed",
+  "test_c_shipments_fifo.py::test_s1_worked_example_exact": "passed",
+  "test_c_shipments_fifo.py::test_s2_split_across_datums_exact_ore": "passed",
+  "test_c_shipments_fifo.py::test_s3_and_drain_order_key": "passed",
+  "test_c_shipments_fifo.py::test_s4_shortage_409_zero_side_effects": "passed",
+  "test_c_shipments_fifo.py::test_shipment_validation_and_precedence": "passed",
+  "test_c_shipments_fifo.py::test_get_shipments_order_and_growth": "passed",
+  "test_d_alarms.py::test_s5_worked_example_alarm_exact": "passed",
+  "test_d_alarms.py::test_alarm_strict_below_boundary": "passed",
+  "test_d_alarms.py::test_alarm_zero_threshold_and_zero_stock": "passed",
+  "test_d_alarms.py::test_alarm_totals_across_batches": "passed",
+  "test_d_alarms.py::test_alarm_list_sorted_by_article_id_not_namn": "passed",
+  "test_e_delete.py::test_delete_with_stock_409_removes_nothing": "passed",
+  "test_e_delete.py::test_delete_zero_stock_204_and_reads_404_after": "passed",
+  "test_e_delete.py::test_delete_keeps_shipment_history_immutable": "passed",
+  "test_e_delete.py::test_delete_unknown_or_bad_id_404": "passed",
+  "test_f_import.py::test_import_worked_example_response": "passed",
+  "test_f_import.py::test_import_whole_file_errors": "passed",
+  "test_f_import.py::test_import_row_reasons_fixed_check_order": "passed",
+  "test_f_import.py::test_import_rad_numbering_trims_and_blank_lines": "passed",
+  "test_f_import.py::test_import_name_equivalence_and_duplicates": "passed",
+  "test_g_contract.py::test_money_is_exact_strings_never_floats": "passed",
+  "test_g_contract.py::test_content_types_json_and_204": "passed",
+  "test_g_contract.py::test_restart_persists_and_wipe_resets": "passed",
+  "test_g_contract.py::test_replay_is_byte_identical": "passed"
+ },
+ "durations": {
+  "test_a_articles.py::test_factory_empty_reads": 0.21714871504809707,
+  "test_a_articles.py::test_create_articles_shape_and_ids": 0.2333384669618681,
+  "test_a_articles.py::test_duplicate_name_409_name_equivalence": 0.23757201398257166,
+  "test_a_articles.py::test_article_validation_400_creates_nothing": 0.23363273113500327,
+  "test_b_batches_lager.py::test_batch_create_echo": 0.22148392407689244,
+  "test_b_batches_lager.py::test_lager_sort_remaining_empty_and_404": 0.25751764490269125,
+  "test_b_batches_lager.py::test_batch_antal_validation": 0.24783156486228108,
+  "test_b_batches_lager.py::test_batch_money_format": 0.3530840639723465,
+  "test_b_batches_lager.py::test_batch_date_validation": 0.26454795408062637,
+  "test_b_batches_lager.py::test_batch_unknown_article_404_and_400_precedence": 0.21851504093501717,
+  "test_c_shipments_fifo.py::test_eb1_same_datum_tie_insertion_order": 0.23719929601065814,
+  "test_c_shipments_fifo.py::test_s1_worked_example_exact": 0.25491673906799406,
+  "test_c_shipments_fifo.py::test_s2_split_across_datums_exact_ore": 0.26123885705601424,
+  "test_c_shipments_fifo.py::test_s3_and_drain_order_key": 0.28015938703902066,
+  "test_c_shipments_fifo.py::test_s4_shortage_409_zero_side_effects": 0.34267178014852107,
+  "test_c_shipments_fifo.py::test_shipment_validation_and_precedence": 0.2918843278894201,
+  "test_c_shipments_fifo.py::test_get_shipments_order_and_growth": 0.24199470493476838,
+  "test_d_alarms.py::test_s5_worked_example_alarm_exact": 0.2784098188858479,
+  "test_d_alarms.py::test_alarm_strict_below_boundary": 0.23424956190865487,
+  "test_d_alarms.py::test_alarm_zero_threshold_and_zero_stock": 0.2489997260272503,
+  "test_d_alarms.py::test_alarm_totals_across_batches": 0.24020612495951355,
+  "test_d_alarms.py::test_alarm_list_sorted_by_article_id_not_namn": 0.23348941502626985,
+  "test_e_delete.py::test_delete_with_stock_409_removes_nothing": 0.3262256260495633,
+  "test_e_delete.py::test_delete_zero_stock_204_and_reads_404_after": 0.25393091584555805,
+  "test_e_delete.py::test_delete_keeps_shipment_history_immutable": 0.2536417590454221,
+  "test_e_delete.py::test_delete_unknown_or_bad_id_404": 0.22425370488781482,
+  "test_f_import.py::test_import_worked_example_response": 0.25450403906870633,
+  "test_f_import.py::test_import_whole_file_errors": 0.24335555592551827,
+  "test_f_import.py::test_import_row_reasons_fixed_check_order": 0.2270667999982834,
+  "test_f_import.py::test_import_rad_numbering_trims_and_blank_lines": 0.2236742350505665,
+  "test_f_import.py::test_import_name_equivalence_and_duplicates": 0.23195760289672762,
+  "test_g_contract.py::test_money_is_exact_strings_never_floats": 0.25440200394950807,
+  "test_g_contract.py::test_content_types_json_and_204": 0.25269880099222064,
+  "test_g_contract.py::test_restart_persists_and_wipe_resets": 0.6864664407912642,
+  "test_g_contract.py::test_replay_is_byte_identical": 0.5575634818524122
+ },
+ "sandbox_report": {
+  "exit_code": 0,
+  "tests": [
+   {
+    "nodeid": "test_a_articles.py::test_factory_empty_reads",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_a_articles.py::test_create_articles_shape_and_ids",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_a_articles.py::test_duplicate_name_409_name_equivalence",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_a_articles.py::test_article_validation_400_creates_nothing",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_b_batches_lager.py::test_batch_create_echo",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_b_batches_lager.py::test_lager_sort_remaining_empty_and_404",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_b_batches_lager.py::test_batch_antal_validation",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_b_batches_lager.py::test_batch_money_format",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_b_batches_lager.py::test_batch_date_validation",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_b_batches_lager.py::test_batch_unknown_article_404_and_400_precedence",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_c_shipments_fifo.py::test_eb1_same_datum_tie_insertion_order",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_c_shipments_fifo.py::test_s1_worked_example_exact",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_c_shipments_fifo.py::test_s2_split_across_datums_exact_ore",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_c_shipments_fifo.py::test_s3_and_drain_order_key",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_c_shipments_fifo.py::test_s4_shortage_409_zero_side_effects",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_c_shipments_fifo.py::test_shipment_validation_and_precedence",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_c_shipments_fifo.py::test_get_shipments_order_and_growth",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_d_alarms.py::test_s5_worked_example_alarm_exact",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_d_alarms.py::test_alarm_strict_below_boundary",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_d_alarms.py::test_alarm_zero_threshold_and_zero_stock",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_d_alarms.py::test_alarm_totals_across_batches",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_d_alarms.py::test_alarm_list_sorted_by_article_id_not_namn",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_e_delete.py::test_delete_with_stock_409_removes_nothing",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_e_delete.py::test_delete_zero_stock_204_and_reads_404_after",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_e_delete.py::test_delete_keeps_shipment_history_immutable",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_e_delete.py::test_delete_unknown_or_bad_id_404",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_f_import.py::test_import_worked_example_response",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_f_import.py::test_import_whole_file_errors",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_f_import.py::test_import_row_reasons_fixed_check_order",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_f_import.py::test_import_rad_numbering_trims_and_blank_lines",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_f_import.py::test_import_name_equivalence_and_duplicates",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_g_contract.py::test_money_is_exact_strings_never_floats",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_g_contract.py::test_content_types_json_and_204",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_g_contract.py::test_restart_persists_and_wipe_resets",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_g_contract.py::test_replay_is_byte_identical",
+    "status": "passed",
+    "message": null
+   }
+  ]
+ },
+ "sandbox_report_path": "/home/claudecode/Projekt/workflow-ab-bench/runs/scale-2026-12-18/T08-A-t1/t1-a1.report.json",
+ "raw_report": "/home/claudecode/Projekt/workflow-ab-bench/runs/scale-2026-12-18/T08-A-t1/private/t1-a1.raw.json",
+ "attempts": 1,
+ "notes": ""
+}

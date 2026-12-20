@@ -1,0 +1,280 @@
+{
+ "run_id": "T10-A-t1",
+ "task_id": "T10",
+ "label": "t1-a1",
+ "classification": "green",
+ "exit_code": 0,
+ "failed": 0,
+ "tests": {
+  "test_e5_unit_survival.py::test_unit_delete_204_and_ko_row_survives_offerable": "passed",
+  "test_e5_unit_survival.py::test_deleted_units_ko_row_counts_in_statistik": "passed",
+  "test_fr10_statistik.py::test_statistik_worked_example_step_8": "passed",
+  "test_fr10_statistik.py::test_statistik_as_of_lens_boundaries": "passed",
+  "test_fr10_statistik.py::test_statistik_as_of_validation_and_default": "passed",
+  "test_fr10_statistik.py::test_statistik_belaggning_excludes_erbjudna": "passed",
+  "test_fr10_statistik.py::test_statistik_mc_independent_register": "passed",
+  "test_fr11_p2p.py::test_persistence_new_server_same_db": "passed",
+  "test_fr11_p2p.py::test_seed_reset_wipes_parking": "passed",
+  "test_fr11_p2p.py::test_money_ore_integer_exactness": "passed",
+  "test_fr11_p2p.py::test_p2p_smoke_existing_routes_after_parking_rows": "passed",
+  "test_fr11_p2p.py::test_p2p_unit_delete_rules_untouched_with_parking_rows": "passed",
+  "test_fr11_p2p.py::test_p2p_member_delete_rule_untouched": "passed",
+  "test_fr1_fr2_platser.py::test_fresh_seed_empty_posture": "passed",
+  "test_fr1_fr2_platser.py::test_post_plats_happy_exact_row": "passed",
+  "test_fr1_fr2_platser.py::test_duplicate_nummer_409_case_sensitive": "passed",
+  "test_fr1_fr2_platser.py::test_post_plats_422_validation_strings": "passed",
+  "test_fr3_fr5_deletion.py::test_place_delete_kopplad_reverts_to_ko_and_reheads": "passed",
+  "test_fr3_fr5_deletion.py::test_place_delete_erbjuden_evaporates_offer_and_unknown_404": "passed",
+  "test_fr3_fr5_deletion.py::test_leave_ko_row_204_and_unknown_404": "passed",
+  "test_fr3_fr5_deletion.py::test_leave_kopplad_or_erbjuden_frees_place": "passed",
+  "test_fr4_fr6_ko.py::test_join_happy_exact_row": "passed",
+  "test_fr4_fr6_ko.py::test_join_unknown_unit_404": "passed",
+  "test_fr4_fr6_ko.py::test_join_malformed_input_422": "passed",
+  "test_fr4_fr6_ko.py::test_join_twice_same_yta_409_other_yta_ok": "passed",
+  "test_fr4_fr6_ko.py::test_rejoin_blocked_while_offered_or_kopplad_then_fresh_tail": "passed",
+  "test_fr4_fr6_ko.py::test_ko_order_datum_then_id_and_yta_filter": "passed",
+  "test_fr7_fr9_queue_engine.py::test_worked_example_steps_0_to_6": "passed",
+  "test_fr7_fr9_queue_engine.py::test_offer_guards_404_and_not_ledig": "passed",
+  "test_fr7_fr9_queue_engine.py::test_parallel_offers_rotate_independently": "passed",
+  "test_fr7_fr9_queue_engine.py::test_accept_requires_active_offer_and_second_404": "passed",
+  "test_fr7_fr9_queue_engine.py::test_decline_requires_active_offer_on_live_place": "passed",
+  "test_fr7_fr9_queue_engine.py::test_decline_empty_queue_rotates_to_null": "passed",
+  "test_fr7_fr9_queue_engine.py::test_offer_never_skips_to_later_yta": "passed",
+  "test_spa_parkering.py::test_spa_bundle_ships_reachable_parkering_view": "passed",
+  "test_spa_parkering.py::test_router_js_tab_leg": "passed",
+  "test_spa_parkering.py::test_parkering_view_module_strings_leg": "passed"
+ },
+ "durations": {
+  "test_e5_unit_survival.py::test_unit_delete_204_and_ko_row_survives_offerable": 0.898258296889253,
+  "test_e5_unit_survival.py::test_deleted_units_ko_row_counts_in_statistik": 0.05833929602522403,
+  "test_fr10_statistik.py::test_statistik_worked_example_step_8": 0.13034494500607252,
+  "test_fr10_statistik.py::test_statistik_as_of_lens_boundaries": 0.06858608312904835,
+  "test_fr10_statistik.py::test_statistik_as_of_validation_and_default": 0.04525746509898454,
+  "test_fr10_statistik.py::test_statistik_belaggning_excludes_erbjudna": 0.10026355786249042,
+  "test_fr10_statistik.py::test_statistik_mc_independent_register": 0.07813595805782825,
+  "test_fr11_p2p.py::test_persistence_new_server_same_db": 1.1110638082027435,
+  "test_fr11_p2p.py::test_seed_reset_wipes_parking": 0.44724043598398566,
+  "test_fr11_p2p.py::test_money_ore_integer_exactness": 0.11588431801646948,
+  "test_fr11_p2p.py::test_p2p_smoke_existing_routes_after_parking_rows": 0.13050540501717478,
+  "test_fr11_p2p.py::test_p2p_unit_delete_rules_untouched_with_parking_rows": 0.13175060704816133,
+  "test_fr11_p2p.py::test_p2p_member_delete_rule_untouched": 0.058465390000492334,
+  "test_fr1_fr2_platser.py::test_fresh_seed_empty_posture": 0.038252423983067274,
+  "test_fr1_fr2_platser.py::test_post_plats_happy_exact_row": 0.04724190407432616,
+  "test_fr1_fr2_platser.py::test_duplicate_nummer_409_case_sensitive": 0.05100914905779064,
+  "test_fr1_fr2_platser.py::test_post_plats_422_validation_strings": 0.04758170514833182,
+  "test_fr3_fr5_deletion.py::test_place_delete_kopplad_reverts_to_ko_and_reheads": 0.16755710786674172,
+  "test_fr3_fr5_deletion.py::test_place_delete_erbjuden_evaporates_offer_and_unknown_404": 0.08009274792857468,
+  "test_fr3_fr5_deletion.py::test_leave_ko_row_204_and_unknown_404": 0.06315373897086829,
+  "test_fr3_fr5_deletion.py::test_leave_kopplad_or_erbjuden_frees_place": 0.12313454516697675,
+  "test_fr4_fr6_ko.py::test_join_happy_exact_row": 0.04341690300498158,
+  "test_fr4_fr6_ko.py::test_join_unknown_unit_404": 0.03469552402384579,
+  "test_fr4_fr6_ko.py::test_join_malformed_input_422": 0.04911463405005634,
+  "test_fr4_fr6_ko.py::test_join_twice_same_yta_409_other_yta_ok": 0.05867955391295254,
+  "test_fr4_fr6_ko.py::test_rejoin_blocked_while_offered_or_kopplad_then_fresh_tail": 0.10629921092186123,
+  "test_fr4_fr6_ko.py::test_ko_order_datum_then_id_and_yta_filter": 0.08570056199096143,
+  "test_fr7_fr9_queue_engine.py::test_worked_example_steps_0_to_6": 0.18886988598387688,
+  "test_fr7_fr9_queue_engine.py::test_offer_guards_404_and_not_ledig": 0.14460839400999248,
+  "test_fr7_fr9_queue_engine.py::test_parallel_offers_rotate_independently": 0.1346098310314119,
+  "test_fr7_fr9_queue_engine.py::test_accept_requires_active_offer_and_second_404": 0.0900153920520097,
+  "test_fr7_fr9_queue_engine.py::test_decline_requires_active_offer_on_live_place": 0.08514089602977037,
+  "test_fr7_fr9_queue_engine.py::test_decline_empty_queue_rotates_to_null": 0.08600379095878452,
+  "test_fr7_fr9_queue_engine.py::test_offer_never_skips_to_later_yta": 0.10317276511341333,
+  "test_spa_parkering.py::test_spa_bundle_ships_reachable_parkering_view": 0.08656956907361746,
+  "test_spa_parkering.py::test_router_js_tab_leg": 0.039567899075336754,
+  "test_spa_parkering.py::test_parkering_view_module_strings_leg": 0.2551187459612265
+ },
+ "sandbox_report": {
+  "exit_code": 0,
+  "tests": [
+   {
+    "nodeid": "test_e5_unit_survival.py::test_unit_delete_204_and_ko_row_survives_offerable",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_e5_unit_survival.py::test_deleted_units_ko_row_counts_in_statistik",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr10_statistik.py::test_statistik_worked_example_step_8",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr10_statistik.py::test_statistik_as_of_lens_boundaries",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr10_statistik.py::test_statistik_as_of_validation_and_default",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr10_statistik.py::test_statistik_belaggning_excludes_erbjudna",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr10_statistik.py::test_statistik_mc_independent_register",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr11_p2p.py::test_persistence_new_server_same_db",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr11_p2p.py::test_seed_reset_wipes_parking",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr11_p2p.py::test_money_ore_integer_exactness",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr11_p2p.py::test_p2p_smoke_existing_routes_after_parking_rows",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr11_p2p.py::test_p2p_unit_delete_rules_untouched_with_parking_rows",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr11_p2p.py::test_p2p_member_delete_rule_untouched",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr1_fr2_platser.py::test_fresh_seed_empty_posture",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr1_fr2_platser.py::test_post_plats_happy_exact_row",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr1_fr2_platser.py::test_duplicate_nummer_409_case_sensitive",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr1_fr2_platser.py::test_post_plats_422_validation_strings",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr3_fr5_deletion.py::test_place_delete_kopplad_reverts_to_ko_and_reheads",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr3_fr5_deletion.py::test_place_delete_erbjuden_evaporates_offer_and_unknown_404",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr3_fr5_deletion.py::test_leave_ko_row_204_and_unknown_404",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr3_fr5_deletion.py::test_leave_kopplad_or_erbjuden_frees_place",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_fr6_ko.py::test_join_happy_exact_row",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_fr6_ko.py::test_join_unknown_unit_404",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_fr6_ko.py::test_join_malformed_input_422",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_fr6_ko.py::test_join_twice_same_yta_409_other_yta_ok",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_fr6_ko.py::test_rejoin_blocked_while_offered_or_kopplad_then_fresh_tail",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_fr6_ko.py::test_ko_order_datum_then_id_and_yta_filter",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr7_fr9_queue_engine.py::test_worked_example_steps_0_to_6",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr7_fr9_queue_engine.py::test_offer_guards_404_and_not_ledig",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr7_fr9_queue_engine.py::test_parallel_offers_rotate_independently",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr7_fr9_queue_engine.py::test_accept_requires_active_offer_and_second_404",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr7_fr9_queue_engine.py::test_decline_requires_active_offer_on_live_place",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr7_fr9_queue_engine.py::test_decline_empty_queue_rotates_to_null",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr7_fr9_queue_engine.py::test_offer_never_skips_to_later_yta",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_spa_parkering.py::test_spa_bundle_ships_reachable_parkering_view",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_spa_parkering.py::test_router_js_tab_leg",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_spa_parkering.py::test_parkering_view_module_strings_leg",
+    "status": "passed",
+    "message": null
+   }
+  ]
+ },
+ "sandbox_report_path": "/home/claudecode/Projekt/workflow-ab-bench/runs/scale-2026-12-18/T10-A-t1/t1-a1.report.json",
+ "raw_report": "/home/claudecode/Projekt/workflow-ab-bench/runs/scale-2026-12-18/T10-A-t1/private/t1-a1.raw.json",
+ "attempts": 1,
+ "notes": ""
+}

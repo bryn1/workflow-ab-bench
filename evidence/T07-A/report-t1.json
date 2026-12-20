@@ -1,0 +1,238 @@
+{
+ "run_id": "T07-A-t1",
+ "task_id": "T07",
+ "label": "t1-a1",
+ "classification": "green",
+ "exit_code": 0,
+ "failed": 0,
+ "tests": {
+  "test_a_elev.py::test_p01_factory_empty": "passed",
+  "test_a_elev.py::test_p02_pupil_create_and_list": "passed",
+  "test_a_elev.py::test_p03_pupil_name_400s": "passed",
+  "test_a_elev.py::test_p04_pupil_duplicate_rule": "passed",
+  "test_a_elev.py::test_p05_pupil_cascade_delete": "passed",
+  "test_b_amne.py::test_p06_subject_create_and_hp_bounds": "passed",
+  "test_b_amne.py::test_p07_subject_400s": "passed",
+  "test_b_amne.py::test_p08_subject_duplicate_409": "passed",
+  "test_b_amne.py::test_p09_subject_delete_cascade": "passed",
+  "test_c_betyg.py::test_p10_betyg_row_shape": "passed",
+  "test_c_betyg.py::test_p11_godkand_boundary": "passed",
+  "test_c_betyg.py::test_p12_betyg_shape_400s": "passed",
+  "test_c_betyg.py::test_p13_betyg_validation_order": "passed",
+  "test_c_betyg.py::test_p14_duplicate_pair_keeps_first_write": "passed",
+  "test_c_betyg.py::test_p15_put_unknown_id_404": "passed",
+  "test_c_betyg.py::test_p16_put_invalid_grade_leaves_row": "passed",
+  "test_c_betyg.py::test_p17_put_last_write_wins": "passed",
+  "test_c_betyg.py::test_p18_delete_betyg_counts_missing_then_fresh_id": "passed",
+  "test_c_betyg.py::test_p19_betyg_view": "passed",
+  "test_c_betyg.py::test_p20_unknown_fields_ignored": "passed",
+  "test_d_snitt.py::test_p21_worked_example_snitt": "passed",
+  "test_d_snitt.py::test_p22_david_half_up_leg": "passed",
+  "test_d_snitt.py::test_p23_all_missing_null_and_excluded": "passed",
+  "test_d_snitt.py::test_p24_all_f_zero_token_bottom_included": "passed",
+  "test_d_snitt.py::test_p25_ranking_after_seed": "passed",
+  "test_d_snitt.py::test_p26_cascade_subject_delete_recompute": "passed",
+  "test_e_ranking.py::test_p27_tie_codepoint_alva_ake": "passed",
+  "test_e_ranking.py::test_p28_tie_codepoint_zoe_ada": "passed",
+  "test_e_ranking.py::test_p29_exact_quotient_orders_above_displayed_mean": "passed",
+  "test_f_contract.py::test_p30_error_bodies_byte_exact": "passed",
+  "test_f_contract.py::test_p31_restart_persistence_and_replay": "passed"
+ },
+ "durations": {
+  "test_a_elev.py::test_p01_factory_empty": 0.22149654000531882,
+  "test_a_elev.py::test_p02_pupil_create_and_list": 0.23662253399379551,
+  "test_a_elev.py::test_p03_pupil_name_400s": 0.22722011990845203,
+  "test_a_elev.py::test_p04_pupil_duplicate_rule": 0.273225451936014,
+  "test_a_elev.py::test_p05_pupil_cascade_delete": 0.4407882000086829,
+  "test_b_amne.py::test_p06_subject_create_and_hp_bounds": 0.22514829388819635,
+  "test_b_amne.py::test_p07_subject_400s": 0.23525258095469326,
+  "test_b_amne.py::test_p08_subject_duplicate_409": 0.22587287204805762,
+  "test_b_amne.py::test_p09_subject_delete_cascade": 0.4101140359416604,
+  "test_c_betyg.py::test_p10_betyg_row_shape": 0.304832573980093,
+  "test_c_betyg.py::test_p11_godkand_boundary": 0.30694584897719324,
+  "test_c_betyg.py::test_p12_betyg_shape_400s": 0.32793892407789826,
+  "test_c_betyg.py::test_p13_betyg_validation_order": 0.40898026700597256,
+  "test_c_betyg.py::test_p14_duplicate_pair_keeps_first_write": 0.4146705860039219,
+  "test_c_betyg.py::test_p15_put_unknown_id_404": 0.33697090309578925,
+  "test_c_betyg.py::test_p16_put_invalid_grade_leaves_row": 0.4155139981303364,
+  "test_c_betyg.py::test_p17_put_last_write_wins": 0.409191288985312,
+  "test_c_betyg.py::test_p18_delete_betyg_counts_missing_then_fresh_id": 0.41035358991939574,
+  "test_c_betyg.py::test_p19_betyg_view": 0.6405100889969617,
+  "test_c_betyg.py::test_p20_unknown_fields_ignored": 0.28426259593106806,
+  "test_d_snitt.py::test_p21_worked_example_snitt": 0.40990201011300087,
+  "test_d_snitt.py::test_p22_david_half_up_leg": 0.3877808949910104,
+  "test_d_snitt.py::test_p23_all_missing_null_and_excluded": 0.3979248700197786,
+  "test_d_snitt.py::test_p24_all_f_zero_token_bottom_included": 0.40825858793687075,
+  "test_d_snitt.py::test_p25_ranking_after_seed": 0.40040609810967,
+  "test_d_snitt.py::test_p26_cascade_subject_delete_recompute": 0.42577554704621434,
+  "test_e_ranking.py::test_p27_tie_codepoint_alva_ake": 0.2547660729615018,
+  "test_e_ranking.py::test_p28_tie_codepoint_zoe_ada": 0.2467157948995009,
+  "test_e_ranking.py::test_p29_exact_quotient_orders_above_displayed_mean": 0.35676234611310065,
+  "test_f_contract.py::test_p30_error_bodies_byte_exact": 0.30166282306890935,
+  "test_f_contract.py::test_p31_restart_persistence_and_replay": 1.2239377639489248
+ },
+ "sandbox_report": {
+  "exit_code": 0,
+  "tests": [
+   {
+    "nodeid": "test_a_elev.py::test_p01_factory_empty",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_a_elev.py::test_p02_pupil_create_and_list",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_a_elev.py::test_p03_pupil_name_400s",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_a_elev.py::test_p04_pupil_duplicate_rule",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_a_elev.py::test_p05_pupil_cascade_delete",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_b_amne.py::test_p06_subject_create_and_hp_bounds",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_b_amne.py::test_p07_subject_400s",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_b_amne.py::test_p08_subject_duplicate_409",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_b_amne.py::test_p09_subject_delete_cascade",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_c_betyg.py::test_p10_betyg_row_shape",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_c_betyg.py::test_p11_godkand_boundary",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_c_betyg.py::test_p12_betyg_shape_400s",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_c_betyg.py::test_p13_betyg_validation_order",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_c_betyg.py::test_p14_duplicate_pair_keeps_first_write",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_c_betyg.py::test_p15_put_unknown_id_404",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_c_betyg.py::test_p16_put_invalid_grade_leaves_row",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_c_betyg.py::test_p17_put_last_write_wins",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_c_betyg.py::test_p18_delete_betyg_counts_missing_then_fresh_id",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_c_betyg.py::test_p19_betyg_view",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_c_betyg.py::test_p20_unknown_fields_ignored",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_d_snitt.py::test_p21_worked_example_snitt",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_d_snitt.py::test_p22_david_half_up_leg",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_d_snitt.py::test_p23_all_missing_null_and_excluded",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_d_snitt.py::test_p24_all_f_zero_token_bottom_included",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_d_snitt.py::test_p25_ranking_after_seed",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_d_snitt.py::test_p26_cascade_subject_delete_recompute",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_e_ranking.py::test_p27_tie_codepoint_alva_ake",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_e_ranking.py::test_p28_tie_codepoint_zoe_ada",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_e_ranking.py::test_p29_exact_quotient_orders_above_displayed_mean",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_f_contract.py::test_p30_error_bodies_byte_exact",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_f_contract.py::test_p31_restart_persistence_and_replay",
+    "status": "passed",
+    "message": null
+   }
+  ]
+ },
+ "sandbox_report_path": "/home/claudecode/Projekt/workflow-ab-bench/runs/scale-2026-12-18/T07-A-t1/t1-a1.report.json",
+ "raw_report": "/home/claudecode/Projekt/workflow-ab-bench/runs/scale-2026-12-18/T07-A-t1/private/t1-a1.raw.json",
+ "attempts": 1,
+ "notes": ""
+}

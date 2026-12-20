@@ -1,0 +1,273 @@
+{
+ "run_id": "T11-B-t1",
+ "task_id": "T11",
+ "label": "t1-a1",
+ "classification": "green",
+ "exit_code": 0,
+ "failed": 0,
+ "tests": {
+  "test_fr10_persistence.py::test_fr10_reset_wipes_both_new_tables": "passed",
+  "test_fr10_persistence.py::test_fr10_rows_survive_a_restart": "passed",
+  "test_fr12_docs.py::test_fr12_docs_api_table_gains_arenden_rows": "passed",
+  "test_fr2_create.py::test_fr2_minimal_create_201_defaults": "passed",
+  "test_fr2_create.py::test_fr2_full_create_verbatim": "passed",
+  "test_fr2_create.py::test_fr2_status_key_and_unknown_keys_ignored": "passed",
+  "test_fr2_create.py::test_fr2_shape_violations_all_422": "passed",
+  "test_fr2_create.py::test_fr2_forefallodatum_validator_msg_byte_pinned": "passed",
+  "test_fr2_create.py::test_fr3_ansvarig_unknown_member_404": "passed",
+  "test_fr2_create.py::test_fr3_enhet_unknown_unit_404": "passed",
+  "test_fr2_create.py::test_fr3_reference_strings_frozen_at_write_time": "passed",
+  "test_fr2_create.py::test_fr2_typ_and_prioritet_enums_byte_exact_roundtrip": "passed",
+  "test_fr4_forfallna.py::test_forfallna_strict_boundary_and_roster_and_order": "passed",
+  "test_fr4_forfallna.py::test_forfallna_default_as_of_boundary": "passed",
+  "test_fr4_forfallna.py::test_forfallna_as_of_invalid_422_msg_pinned": "passed",
+  "test_fr4_forfallna.py::test_forfallna_route_declared_before_id_and_never_422_on_path": "passed",
+  "test_fr4_list.py::test_fr1_fresh_seed_empty_and_collection_row_shape": "passed",
+  "test_fr4_list.py::test_fr4_filters_and_intersection": "passed",
+  "test_fr4_list.py::test_fr4_enum_filters_400_pinned_strings": "passed",
+  "test_fr4_list.py::test_fr4_ansvarig_filter_exact_never_errors": "passed",
+  "test_fr4_list.py::test_fr4_empty_filter_values_ignored": "passed",
+  "test_fr5_fr8_status.py::test_fr8_six_legal_arrows_all_forward_moves": "passed",
+  "test_fr5_fr8_status.py::test_fr9_worked_example_end_to_end": "passed",
+  "test_fr5_fr8_status.py::test_fr5_transition_row_datum_server_today_and_av_verbatim": "passed",
+  "test_fr5_fr8_status.py::test_fr8_every_illegal_arrow_409_one_string_never_logs": "passed",
+  "test_fr5_fr8_status.py::test_e8_validation_order_and_body_shape_lanes": "passed",
+  "test_fr6_fr7_detail_delete.py::test_fr6_detail_shape_chain_and_error_lanes": "passed",
+  "test_fr6_fr7_detail_delete.py::test_fr7_delete_only_when_avslutad_full_ladder": "passed",
+  "test_fr6_fr7_detail_delete.py::test_e7_deleted_id_reuse_shows_no_zombie_transitions": "passed",
+  "test_fr6_fr7_detail_delete.py::test_non_goals_no_edit_route_exists": "passed",
+  "test_p2p_smoke.py::test_p2p_existing_routes_respond_and_no_store_everywhere": "passed",
+  "test_p2p_smoke.py::test_p2p_units_and_tx_list_shapes_byte_stable": "passed",
+  "test_p2p_smoke.py::test_p2p_member_delete_contract_gains_no_arende_condition": "passed",
+  "test_p2p_smoke.py::test_p2p_unit_delete_409_string_unchanged_with_arende_rows": "passed",
+  "test_spa_served.py::test_served_bundle_ships_the_arenden_view": "passed",
+  "test_spa_served.py::test_served_router_js_tab_label_route_and_order": "passed"
+ },
+ "durations": {
+  "test_fr10_persistence.py::test_fr10_reset_wipes_both_new_tables": 0.916705428971909,
+  "test_fr10_persistence.py::test_fr10_rows_survive_a_restart": 1.0866390869487077,
+  "test_fr12_docs.py::test_fr12_docs_api_table_gains_arenden_rows": 0.042667026980780065,
+  "test_fr2_create.py::test_fr2_minimal_create_201_defaults": 0.03839227114804089,
+  "test_fr2_create.py::test_fr2_full_create_verbatim": 0.04299035598523915,
+  "test_fr2_create.py::test_fr2_status_key_and_unknown_keys_ignored": 0.038233348983339965,
+  "test_fr2_create.py::test_fr2_shape_violations_all_422": 0.04781717504374683,
+  "test_fr2_create.py::test_fr2_forefallodatum_validator_msg_byte_pinned": 0.05625335103832185,
+  "test_fr2_create.py::test_fr3_ansvarig_unknown_member_404": 0.04657536803279072,
+  "test_fr2_create.py::test_fr3_enhet_unknown_unit_404": 0.043067213031463325,
+  "test_fr2_create.py::test_fr3_reference_strings_frozen_at_write_time": 0.062490326119586825,
+  "test_fr2_create.py::test_fr2_typ_and_prioritet_enums_byte_exact_roundtrip": 0.13179369294084609,
+  "test_fr4_forfallna.py::test_forfallna_strict_boundary_and_roster_and_order": 0.08652800205163658,
+  "test_fr4_forfallna.py::test_forfallna_default_as_of_boundary": 0.06015210296027362,
+  "test_fr4_forfallna.py::test_forfallna_as_of_invalid_422_msg_pinned": 0.04475749796256423,
+  "test_fr4_forfallna.py::test_forfallna_route_declared_before_id_and_never_422_on_path": 0.03646287298761308,
+  "test_fr4_list.py::test_fr1_fresh_seed_empty_and_collection_row_shape": 0.06193531001918018,
+  "test_fr4_list.py::test_fr4_filters_and_intersection": 0.0784732400206849,
+  "test_fr4_list.py::test_fr4_enum_filters_400_pinned_strings": 0.06152727210428566,
+  "test_fr4_list.py::test_fr4_ansvarig_filter_exact_never_errors": 0.045714038074947894,
+  "test_fr4_list.py::test_fr4_empty_filter_values_ignored": 0.04179963399656117,
+  "test_fr5_fr8_status.py::test_fr8_six_legal_arrows_all_forward_moves": 0.15312557597644627,
+  "test_fr5_fr8_status.py::test_fr9_worked_example_end_to_end": 0.0698206159286201,
+  "test_fr5_fr8_status.py::test_fr5_transition_row_datum_server_today_and_av_verbatim": 0.04410310403909534,
+  "test_fr5_fr8_status.py::test_fr8_every_illegal_arrow_409_one_string_never_logs": 0.2845339340856299,
+  "test_fr5_fr8_status.py::test_e8_validation_order_and_body_shape_lanes": 0.059181735035963356,
+  "test_fr6_fr7_detail_delete.py::test_fr6_detail_shape_chain_and_error_lanes": 0.0643941859016195,
+  "test_fr6_fr7_detail_delete.py::test_fr7_delete_only_when_avslutad_full_ladder": 0.0764837769092992,
+  "test_fr6_fr7_detail_delete.py::test_e7_deleted_id_reuse_shows_no_zombie_transitions": 0.07934167399071157,
+  "test_fr6_fr7_detail_delete.py::test_non_goals_no_edit_route_exists": 0.04603433806914836,
+  "test_p2p_smoke.py::test_p2p_existing_routes_respond_and_no_store_everywhere": 0.16797217912971973,
+  "test_p2p_smoke.py::test_p2p_units_and_tx_list_shapes_byte_stable": 0.09918140200898051,
+  "test_p2p_smoke.py::test_p2p_member_delete_contract_gains_no_arende_condition": 0.0643600239418447,
+  "test_p2p_smoke.py::test_p2p_unit_delete_409_string_unchanged_with_arende_rows": 0.04372494202107191,
+  "test_spa_served.py::test_served_bundle_ships_the_arenden_view": 0.07684240187518299,
+  "test_spa_served.py::test_served_router_js_tab_label_route_and_order": 0.24765085510443896
+ },
+ "sandbox_report": {
+  "exit_code": 0,
+  "tests": [
+   {
+    "nodeid": "test_fr10_persistence.py::test_fr10_reset_wipes_both_new_tables",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr10_persistence.py::test_fr10_rows_survive_a_restart",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr12_docs.py::test_fr12_docs_api_table_gains_arenden_rows",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr2_create.py::test_fr2_minimal_create_201_defaults",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr2_create.py::test_fr2_full_create_verbatim",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr2_create.py::test_fr2_status_key_and_unknown_keys_ignored",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr2_create.py::test_fr2_shape_violations_all_422",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr2_create.py::test_fr2_forefallodatum_validator_msg_byte_pinned",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr2_create.py::test_fr3_ansvarig_unknown_member_404",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr2_create.py::test_fr3_enhet_unknown_unit_404",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr2_create.py::test_fr3_reference_strings_frozen_at_write_time",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr2_create.py::test_fr2_typ_and_prioritet_enums_byte_exact_roundtrip",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_forfallna.py::test_forfallna_strict_boundary_and_roster_and_order",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_forfallna.py::test_forfallna_default_as_of_boundary",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_forfallna.py::test_forfallna_as_of_invalid_422_msg_pinned",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_forfallna.py::test_forfallna_route_declared_before_id_and_never_422_on_path",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_list.py::test_fr1_fresh_seed_empty_and_collection_row_shape",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_list.py::test_fr4_filters_and_intersection",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_list.py::test_fr4_enum_filters_400_pinned_strings",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_list.py::test_fr4_ansvarig_filter_exact_never_errors",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_list.py::test_fr4_empty_filter_values_ignored",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr5_fr8_status.py::test_fr8_six_legal_arrows_all_forward_moves",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr5_fr8_status.py::test_fr9_worked_example_end_to_end",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr5_fr8_status.py::test_fr5_transition_row_datum_server_today_and_av_verbatim",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr5_fr8_status.py::test_fr8_every_illegal_arrow_409_one_string_never_logs",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr5_fr8_status.py::test_e8_validation_order_and_body_shape_lanes",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr6_fr7_detail_delete.py::test_fr6_detail_shape_chain_and_error_lanes",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr6_fr7_detail_delete.py::test_fr7_delete_only_when_avslutad_full_ladder",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr6_fr7_detail_delete.py::test_e7_deleted_id_reuse_shows_no_zombie_transitions",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr6_fr7_detail_delete.py::test_non_goals_no_edit_route_exists",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_p2p_smoke.py::test_p2p_existing_routes_respond_and_no_store_everywhere",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_p2p_smoke.py::test_p2p_units_and_tx_list_shapes_byte_stable",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_p2p_smoke.py::test_p2p_member_delete_contract_gains_no_arende_condition",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_p2p_smoke.py::test_p2p_unit_delete_409_string_unchanged_with_arende_rows",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_spa_served.py::test_served_bundle_ships_the_arenden_view",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_spa_served.py::test_served_router_js_tab_label_route_and_order",
+    "status": "passed",
+    "message": null
+   }
+  ]
+ },
+ "sandbox_report_path": "/home/claudecode/Projekt/workflow-ab-bench/runs/scale-2026-12-18/T11-B-t1/t1-a1.report.json",
+ "raw_report": "/home/claudecode/Projekt/workflow-ab-bench/runs/scale-2026-12-18/T11-B-t1/private/t1-a1.raw.json",
+ "attempts": 1,
+ "notes": ""
+}

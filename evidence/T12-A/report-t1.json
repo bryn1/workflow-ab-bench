@@ -1,0 +1,273 @@
+{
+ "run_id": "T12-A-t1",
+ "task_id": "T12",
+ "label": "t1-a1",
+ "classification": "green",
+ "exit_code": 0,
+ "failed": 0,
+ "tests": {
+  "test_fr11_fr12_persistence_docs.py::test_rows_survive_restart_same_db_file": "passed",
+  "test_fr11_fr12_persistence_docs.py::test_seed_reset_clears_new_tables": "passed",
+  "test_fr11_fr12_persistence_docs.py::test_docs_architecture_pins_new_routes": "passed",
+  "test_fr1_fr2_policies.py::test_fresh_seed_new_lists_empty_and_stats_zero": "passed",
+  "test_fr1_fr2_policies.py::test_create_policy_201_exact_key_set_ore_is_int": "passed",
+  "test_fr1_fr2_policies.py::test_duplicate_polisnummer_409_byte_exact": "passed",
+  "test_fr1_fr2_policies.py::test_policy_date_shape_and_calendar_422s": "passed",
+  "test_fr1_fr2_policies.py::test_slut_before_start_422_same_day_period_valid": "passed",
+  "test_fr1_fr2_policies.py::test_premie_ore_integer_discipline": "passed",
+  "test_fr1_fr2_policies.py::test_policy_validation_order_and_blank_and_missing_keys": "passed",
+  "test_fr3_policy_write.py::test_put_policy_unknown_id_404": "passed",
+  "test_fr3_policy_write.py::test_put_validates_like_create_and_stats_recompute": "passed",
+  "test_fr3_policy_write.py::test_put_polisnummer_own_row_ok_other_row_409": "passed",
+  "test_fr3_policy_write.py::test_delete_guarded_by_skador_then_operator_path_reuse": "passed",
+  "test_fr4_fr5_skador.py::test_create_skada_minimal_201_defaults": "passed",
+  "test_fr4_fr5_skador.py::test_create_skada_status_and_extra_keys_ignored": "passed",
+  "test_fr4_fr5_skador.py::test_create_skada_unknown_references_404": "passed",
+  "test_fr4_fr5_skador.py::test_create_skada_anmald_invalid_422_exact": "passed",
+  "test_fr4_fr5_skador.py::test_skada_ore_and_id_validation_order": "passed",
+  "test_fr4_fr5_skador.py::test_put_skada_open_row_edits_fields_status_kept": "passed",
+  "test_fr4_fr5_skador.py::test_put_skada_avslutad_is_write_lock_before_body_validation": "passed",
+  "test_fr4_fr5_skador.py::test_delete_skada_204_then_gone_unknown_404": "passed",
+  "test_fr6_status_machine.py::test_forward_one_step_200_each": "passed",
+  "test_fr6_status_machine.py::test_skip_one_step_is_409_with_step_message": "passed",
+  "test_fr6_status_machine.py::test_backwards_and_same_word_409_backwards_message": "passed",
+  "test_fr6_status_machine.py::test_avslutad_write_lock_and_word_validation": "passed",
+  "test_fr7_statistik.py::test_premie_table_and_overlap_exact": "passed",
+  "test_fr7_statistik.py::test_skador_attribution_all_statuses_null_as_zero": "passed",
+  "test_fr7_statistik.py::test_one_day_periods_and_month_seam_boundaries": "passed",
+  "test_fr7_statistik.py::test_year_out_of_range_404_and_non_integer_422_parity": "passed",
+  "test_fr7_statistik.py::test_stats_rule_reference_table_against_api": "passed",
+  "test_middleware_p2p.py::test_new_route_inherits_no_store_and_door_gate": "passed",
+  "test_middleware_p2p.py::test_p2p_existing_routes_byte_shapes": "passed",
+  "test_middleware_p2p.py::test_e5_unit_dangling_skada_survives_and_counts": "passed",
+  "test_spa_tabs.py::test_spa_reachability_ships_forsakring_view": "passed",
+  "test_spa_tabs.py::test_served_router_tab_order_and_existing_tabs_intact": "passed"
+ },
+ "durations": {
+  "test_fr11_fr12_persistence_docs.py::test_rows_survive_restart_same_db_file": 1.9032400000141934,
+  "test_fr11_fr12_persistence_docs.py::test_seed_reset_clears_new_tables": 0.10691292700357735,
+  "test_fr11_fr12_persistence_docs.py::test_docs_architecture_pins_new_routes": 0.03180333296768367,
+  "test_fr1_fr2_policies.py::test_fresh_seed_new_lists_empty_and_stats_zero": 0.044333860045298934,
+  "test_fr1_fr2_policies.py::test_create_policy_201_exact_key_set_ore_is_int": 0.04383388895075768,
+  "test_fr1_fr2_policies.py::test_duplicate_polisnummer_409_byte_exact": 0.058598670992068946,
+  "test_fr1_fr2_policies.py::test_policy_date_shape_and_calendar_422s": 0.06632747093681246,
+  "test_fr1_fr2_policies.py::test_slut_before_start_422_same_day_period_valid": 0.04256141313817352,
+  "test_fr1_fr2_policies.py::test_premie_ore_integer_discipline": 0.0500462930649519,
+  "test_fr1_fr2_policies.py::test_policy_validation_order_and_blank_and_missing_keys": 0.05611053411848843,
+  "test_fr3_policy_write.py::test_put_policy_unknown_id_404": 0.046761264093220234,
+  "test_fr3_policy_write.py::test_put_validates_like_create_and_stats_recompute": 0.0773785940837115,
+  "test_fr3_policy_write.py::test_put_polisnummer_own_row_ok_other_row_409": 0.057817889959551394,
+  "test_fr3_policy_write.py::test_delete_guarded_by_skador_then_operator_path_reuse": 0.09519070293754339,
+  "test_fr4_fr5_skador.py::test_create_skada_minimal_201_defaults": 0.11368667590431869,
+  "test_fr4_fr5_skador.py::test_create_skada_status_and_extra_keys_ignored": 0.03877586603630334,
+  "test_fr4_fr5_skador.py::test_create_skada_unknown_references_404": 0.06093001808039844,
+  "test_fr4_fr5_skador.py::test_create_skada_anmald_invalid_422_exact": 0.04548224888276309,
+  "test_fr4_fr5_skador.py::test_skada_ore_and_id_validation_order": 0.0760217229835689,
+  "test_fr4_fr5_skador.py::test_put_skada_open_row_edits_fields_status_kept": 0.07785751309711486,
+  "test_fr4_fr5_skador.py::test_put_skada_avslutad_is_write_lock_before_body_validation": 0.06546355993486941,
+  "test_fr4_fr5_skador.py::test_delete_skada_204_then_gone_unknown_404": 0.05290563602466136,
+  "test_fr6_status_machine.py::test_forward_one_step_200_each": 0.06891980487853289,
+  "test_fr6_status_machine.py::test_skip_one_step_is_409_with_step_message": 0.04420306906104088,
+  "test_fr6_status_machine.py::test_backwards_and_same_word_409_backwards_message": 0.08028327394276857,
+  "test_fr6_status_machine.py::test_avslutad_write_lock_and_word_validation": 0.10199205204844475,
+  "test_fr7_statistik.py::test_premie_table_and_overlap_exact": 0.07446957903448492,
+  "test_fr7_statistik.py::test_skador_attribution_all_statuses_null_as_zero": 0.0994667069753632,
+  "test_fr7_statistik.py::test_one_day_periods_and_month_seam_boundaries": 0.07829466613475233,
+  "test_fr7_statistik.py::test_year_out_of_range_404_and_non_integer_422_parity": 0.05773447698447853,
+  "test_fr7_statistik.py::test_stats_rule_reference_table_against_api": 0.08092908596154302,
+  "test_middleware_p2p.py::test_new_route_inherits_no_store_and_door_gate": 0.072820576839149,
+  "test_middleware_p2p.py::test_p2p_existing_routes_byte_shapes": 0.16285558103118092,
+  "test_middleware_p2p.py::test_e5_unit_dangling_skada_survives_and_counts": 0.06364156503695995,
+  "test_spa_tabs.py::test_spa_reachability_ships_forsakring_view": 0.0759710919810459,
+  "test_spa_tabs.py::test_served_router_tab_order_and_existing_tabs_intact": 0.1987690299283713
+ },
+ "sandbox_report": {
+  "exit_code": 0,
+  "tests": [
+   {
+    "nodeid": "test_fr11_fr12_persistence_docs.py::test_rows_survive_restart_same_db_file",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr11_fr12_persistence_docs.py::test_seed_reset_clears_new_tables",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr11_fr12_persistence_docs.py::test_docs_architecture_pins_new_routes",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr1_fr2_policies.py::test_fresh_seed_new_lists_empty_and_stats_zero",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr1_fr2_policies.py::test_create_policy_201_exact_key_set_ore_is_int",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr1_fr2_policies.py::test_duplicate_polisnummer_409_byte_exact",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr1_fr2_policies.py::test_policy_date_shape_and_calendar_422s",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr1_fr2_policies.py::test_slut_before_start_422_same_day_period_valid",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr1_fr2_policies.py::test_premie_ore_integer_discipline",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr1_fr2_policies.py::test_policy_validation_order_and_blank_and_missing_keys",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr3_policy_write.py::test_put_policy_unknown_id_404",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr3_policy_write.py::test_put_validates_like_create_and_stats_recompute",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr3_policy_write.py::test_put_polisnummer_own_row_ok_other_row_409",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr3_policy_write.py::test_delete_guarded_by_skador_then_operator_path_reuse",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_fr5_skador.py::test_create_skada_minimal_201_defaults",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_fr5_skador.py::test_create_skada_status_and_extra_keys_ignored",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_fr5_skador.py::test_create_skada_unknown_references_404",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_fr5_skador.py::test_create_skada_anmald_invalid_422_exact",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_fr5_skador.py::test_skada_ore_and_id_validation_order",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_fr5_skador.py::test_put_skada_open_row_edits_fields_status_kept",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_fr5_skador.py::test_put_skada_avslutad_is_write_lock_before_body_validation",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr4_fr5_skador.py::test_delete_skada_204_then_gone_unknown_404",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr6_status_machine.py::test_forward_one_step_200_each",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr6_status_machine.py::test_skip_one_step_is_409_with_step_message",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr6_status_machine.py::test_backwards_and_same_word_409_backwards_message",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr6_status_machine.py::test_avslutad_write_lock_and_word_validation",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr7_statistik.py::test_premie_table_and_overlap_exact",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr7_statistik.py::test_skador_attribution_all_statuses_null_as_zero",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr7_statistik.py::test_one_day_periods_and_month_seam_boundaries",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr7_statistik.py::test_year_out_of_range_404_and_non_integer_422_parity",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_fr7_statistik.py::test_stats_rule_reference_table_against_api",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_middleware_p2p.py::test_new_route_inherits_no_store_and_door_gate",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_middleware_p2p.py::test_p2p_existing_routes_byte_shapes",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_middleware_p2p.py::test_e5_unit_dangling_skada_survives_and_counts",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_spa_tabs.py::test_spa_reachability_ships_forsakring_view",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_spa_tabs.py::test_served_router_tab_order_and_existing_tabs_intact",
+    "status": "passed",
+    "message": null
+   }
+  ]
+ },
+ "sandbox_report_path": "/home/claudecode/Projekt/workflow-ab-bench/runs/scale-2026-12-18/T12-A-t1/t1-a1.report.json",
+ "raw_report": "/home/claudecode/Projekt/workflow-ab-bench/runs/scale-2026-12-18/T12-A-t1/private/t1-a1.raw.json",
+ "attempts": 1,
+ "notes": ""
+}

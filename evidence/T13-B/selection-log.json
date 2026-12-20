@@ -1,0 +1,44 @@
+{
+  "task": "T13-B integrator (protocol B3)",
+  "final_sandbox": "runs/scale-2026-12-18/T13-B/sandbox/",
+  "candidates": [
+    {
+      "id": "cand-0",
+      "decision": "discarded",
+      "files": [],
+      "notes": "Empty output (0 files). Nothing to integrate."
+    },
+    {
+      "id": "cand-1",
+      "decision": "discarded",
+      "files": [],
+      "notes": "19-file whole-tree snapshot built against a HALLUCINATED base app (db.py invents a different schema: members namn/roll, 11-category tx CHECK 'avgift,hushall,vatten,...', bokslut summa_kr — none of which exist in the pristine sandbox), so its db/domain/r_tx/r_units/r_members/conftest and its rewrite of EVERY existing test file violate DO-NOT-TOUCH/PASS_TO_PASS and cannot merge. web/js/views/laddstolpar.js calls non-pristine ui.js signatures (emptyState('str') vs emptyState({title}), array children) and the file is truncated mid-buffer; docs/ARCHITECTURE.md fully rewritten (breaks pinned rows). tests/test_laddning.py is spec-faithful but keys off its fake app fixtures — assertions were RE-DERIVED independently into the FINAL tests; no cand-1 file carried into FINAL."
+    },
+    {
+      "id": "cand-2",
+      "decision": "integrated",
+      "files": [
+        "app/r_laddning.py (core endpoint/validation/aggregation logic integrated into FINAL, repaired — see notes)"
+      ],
+      "notes": "26-file partial snapshot of a restructured hallucinated app: its main.py mounts nonexistent modules (r_rights/r_bokslut/r_assumptions/r_seed, no db.py shipped), router.js renames hashes (lagenheter) and imports nonexistent views — all discarded. ONLY app/r_laddning.py is spec-correct core and was KEPT: validation order per FR-4/FR-5, half-open [start,slut) overlap predicate start<stored.slut AND slut>stored.start, lexicographic time compare, start-month aggregation, half-even round + outer noise-strip round, byte-exact nummer uniqueness, read-time pricing. Repairs applied to integrate: (1) HTTPException detail was passed a dict -> body {\"detail\":{...}}; flattened to plain string; (2) POST stolpar/sessions returned 200 -> 201; (3) DELETE returned 200/null -> 204, and int path param (FastAPI validation-array 422 on non-integer) -> str param with 404 byte-exact per FR-6; (4) cand-2 shipped no db.py and never committed -> rewired to pristine db.get_conn() + conn.commit(); (5) pris singleton row guaranteed by db.py INSERT OR IGNORE (cand-2's _price fetchone()[0] would crash without it)."
+    },
+    {
+      "id": "cand-3",
+      "decision": "discarded",
+      "files": [],
+      "notes": "Empty output (0 files). Nothing to integrate."
+    },
+    {
+      "id": "cand-4",
+      "decision": "discarded",
+      "files": [],
+      "notes": "Empty output (0 files). Nothing to integrate."
+    },
+    {
+      "id": "cand-5",
+      "decision": "discarded",
+      "files": [],
+      "notes": "Empty output (0 files). Nothing to integrate."
+    }
+  ]
+}

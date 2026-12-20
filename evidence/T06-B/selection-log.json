@@ -1,0 +1,27 @@
+{
+  "cand-0": {
+    "decision": "discarded",
+    "files": []
+  },
+  "cand-1": {
+    "decision": "discarded",
+    "files": []
+  },
+  "cand-2": {
+    "decision": "discarded",
+    "files": []
+  },
+  "cand-3": {
+    "decision": "discarded",
+    "files": []
+  },
+  "cand-4": {
+    "decision": "discarded",
+    "files": []
+  },
+  "cand-5": {
+    "decision": "integrated",
+    "files": ["app.py"]
+  },
+  "integration_notes": "Base = cand-5: complete, spec-correct business layer (merge FR-19, half-open FR-18, precedence FR-20/21, validation order FR-26, ISO Jan-4 anchor, sekvens never-reused ids, no Date/Server headers, ensure_ascii=False, surrogateescape env lookup for the U+00D6 key, per-request SQLite connect/commit/close, no WAL) truncated only at EOF inside _parse_target. Repairs: completed the truncated tail (UTF-8/latin-1 query decode; added unicodedata NFC path folding borrowed from cand-0's api_put_weekday concept; do_GET/HEAD/POST/PUT/DELETE/OPTIONS/PATCH dispatch, route_api with store-existence-first ordering per FR-26 and FR-25 'hittas inte' fallthrough; main() with env_value('ÖPPETRIDR_DB')/PORT default 8000). All cand-5 code kept byte-identical except the appended tail and the added 'import unicodedata'. cand-0 discarded: truncated at EOF mid-expression in api_put_weekday, whole undantag/oppet/vecka tail missing (does not compile). cand-1 discarded: model-monologue corruption from L285 (broken lambdas written as comments) + EOF truncation. cand-4 discarded despite complete structure: hand-written raw-socket transport is malformed (f-string '{{' bug breaks the status line, single recv(1024), ensure_ascii default), one anonymization-fence corruption at L748, and its tests file is truncated mid-P-12; tests not adopted. cand-2/3 empty. Own pytest suite written (tests/test_t06.py): 32 tests covering P-1..P-28 incl. worked examples A/B/C byte-equal, percent+raw-UTF-8 path legs, determinism byte replay, persistence restart, factory reset, no-wal probe. Verification: pytest 32 passed / 0 failed; shell walk (walk.sh) with pinned env launch form reproduced all 7 A-rows, all B-rows, all 10 C-rows byte-exact."
+}

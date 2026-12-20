@@ -1,0 +1,17 @@
+{
+  "run_id": "T07-armB-scale-2026-12-18",
+  "task_id": "T07",
+  "wave": "scale-2026-12-18",
+  "selection_log": [
+    {"candidate": "C1", "model": "qwen4-35b-a3b", "disposition": "discarded"},
+    {"candidate": "C2", "model": "qwen4-35b-a3b", "disposition": "discarded"},
+    {"candidate": "C3", "model": "qwen4-35b-a3b", "disposition": "integrated"},
+    {"candidate": "C4", "model": "qwen3.8-flash-next", "disposition": "discarded"},
+    {"candidate": "C5", "model": "qwen3.8-flash-next", "disposition": "discarded"},
+    {"candidate": "C6", "model": "qwen3.8-flash-next", "disposition": "discarded"}
+  ],
+  "notes": "Candidate identity = wave dir cand-<slot>; C1=cand-0, C2=cand-1, C3=cand-2, C4=cand-3, C5=cand-4, C6=cand-5 (slots per wave/calls.jsonl; model attribution read from its per-slot 'model' field). C1/C4/C6 produced empty trees (cand-0/3/5 empty; slots 3,4,5 status INVALID in calls.jsonl) — nothing to integrate. C2 (cand-1): correct half-up cents math, correct POST/PUT check orders and tie sort, but FATAL: handler attaches self.conn AFTER super().__init__ which already processed the request -> every request dies (probed: 'Empty reply from server'); unrepairable without rewriting the handler lifecycle. C5 (cand-4): FATAL json_body 4-tuple unpack crash on /api/elev and /api/amne (probed: request never answered), mean double-divides by T, zero commits + per-call connections (no persistence at all). C3 (cand-2) INTEGRATED as the FINAL base: its Fraction exact arithmetic (EB-3 1.625->1.63), two-pass stable ranking sort on raw-name code points (EB-4 Alva<Åke), summary/all_passed semantics, POST shape->existence->duplicate vs PUT existence->shape orders, counter-table fresh ids and commit-per-write persistence were kept verbatim (spec-correct); repairs R1-R9 in integrator-notes.md fixed: SCHEMA executescript+IF NOT EXISTS and two dict-comprehension SyntaxErrors (tree never booted as-is), the unreachable /api/elev/<id>/(betyg|snitt) routes, FR-26 byte-exact spaced error bodies, constant Date header (no wall-clock), 127.0.0.1 bind, query-string strip, ASCII-escaped name tokens (ranking carries \\u00c5ke form). FINAL verified: spec worked-example + cascade + tie byte walks via curl, restart persistence byte-identical, own suite 24 tests green under unittest and pytest. Selection rationale is test-relevant only; source-model attribution recorded per F2 — selection made without access to sealed tests, anonymization.log or cand-raw/.",
+  "selected_base": "C3",
+  "integrated_into": "runs/scale-2026-12-18/T07-B/sandbox/app.py",
+  "ts": "2026-12-20T03:22:00Z"
+}

@@ -1,0 +1,56 @@
+{
+  "cand-0": {
+    "decision": "discarded",
+    "files": []
+  },
+  "cand-1": {
+    "decision": "discarded",
+    "files": []
+  },
+  "cand-2": {
+    "decision": "discarded",
+    "files": [
+      "app/db.py",
+      "app/demo_guard.py",
+      "app/domain.py",
+      "app/door.py",
+      "app/main.py",
+      "app/r_granskning.py",
+      "app/r_import.py",
+      "app/r_kalkyl.py",
+      "app/r_members.py",
+      "app/r_redovisning.py",
+      "app/r_rights.py",
+      "app/r_tx.py",
+      "app/r_units.py",
+      "app/server.py"
+    ]
+  },
+  "cand-3": {
+    "decision": "discarded",
+    "files": [
+      "app/db.py",
+      "app/domain.py",
+      "app/door.py",
+      "app/guard.py",
+      "app/__init__.py",
+      "app/r_members.py",
+      "app/r_rights.py",
+      "app/r_tx.py",
+      "app/r_units.py",
+      "app/seed.py",
+      "app/validation.py",
+      "README.md",
+      "requirements.txt"
+    ]
+  },
+  "cand-4": {
+    "decision": "discarded",
+    "files": []
+  },
+  "cand-5": {
+    "decision": "discarded",
+    "files": []
+  },
+  "integration_notes": "Neither real candidate contained a runnable/usable implementation of T11, so no candidate FILE was adopted into the FINAL tree; the feature was repaired-and-filled onto the pristine sandbox per the brief. cand-0/1/4/5 empty (contributed nothing). cand-2 = full app fork that REWROTE every existing module (door.py/demo_guard.py/domain.py reduced to stub docstrings + restructured bodies) — a fork that deletes/renames existing sandbox behaviour is discard-worthy for those files — AND its main.py does `from app import ... r_arenden, r_assumptions, r_seed` + include_router of modules that DO NOT EXIST in its tree, so app.server/app.main cannot even import (non-runnable). It implements none of the pinned endpoints or error strings. Discarded in full. cand-3 = partial fork with NO main.py/server.py (cannot boot), it RENAMED the existing demo_guard.py->guard.py and added an r_rights.py (rearrangement of existing behaviour), and likewise implements none of the /api/arenden endpoints or strings. Discarded in full. What the candidates DID contribute that is spec-correct was either the FR-1 DDL (present in both, but reproduced byte-verbatim FROM THE SPEC — verified identical by diff — not copied from a rewritten fork's db.py) or the is_valid_iso_date-reuse idea (cand-3's r_tx note) which is appen's own single date rule; that reuse is honoured in the final r_arenden.py (imports is_valid_iso_date from r_tx). FINAL state = pristine sandbox (all existing files byte-identical except two ADDITIVE edits: db.py += FR-1 DDL verbatim + reset() wipes both new tables; main.py += one import and one include_router) plus new app/r_arenden.py, web/js/views/arenden.js, additive router.js tab entry, additive docs/ARCHITECTURE.md rows, and new tests/test_arenden.py. Byte-pinned date-validator msgs produced via PydanticCustomError (exact, no 'Value error, ' prefix) per the spec's 'msg is exactly ...' pin. RESULT: sandbox pytest 70 passed (baseline 52 + 18 new T11 tests); runtime walk of the FR-9 worked example + förfallna as_of boundary + 409 strings + delete arc all byte-exact."
+}

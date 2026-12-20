@@ -1,0 +1,252 @@
+{
+ "run_id": "T15-A-t2",
+ "task_id": "T15",
+ "label": "t2-a1",
+ "classification": "green",
+ "exit_code": 0,
+ "failed": 0,
+ "tests": {
+  "test_boot_empty.py::test_a1_factory_empty_posture": "passed",
+  "test_boot_empty.py::test_a2_first_sale_created_row_exact": "passed",
+  "test_boot_empty.py::test_fr9_extra_keys_ignored_get_never_mutates": "passed",
+  "test_dagsslut.py::test_a4_dagsslut_2026_03_09": "passed",
+  "test_dagsslut.py::test_a5_dagsslut_2026_03_10": "passed",
+  "test_dagsslut.py::test_a6_dagsslut_2026_03_11_and_empty_days": "passed",
+  "test_dagsslut.py::test_a19_dagsslut_param_contract": "passed",
+  "test_determinism.py::test_a20_two_fresh_databases_replay_identically": "passed",
+  "test_kassan.py::test_a7_kassan_after_worked_example": "passed",
+  "test_kassan.py::test_kassan_ladder_kontant_only": "passed",
+  "test_malformed.py::test_e8_belopp_ore_type_discipline": "passed",
+  "test_malformed.py::test_e8_ts_shape_battery": "passed",
+  "test_malformed.py::test_e8_non_object_bodies_check0": "passed",
+  "test_malformed.py::test_e10_word_case_and_nfd_battery": "passed",
+  "test_refund_rules.py::test_e2_ladder_4575_4576_and_net_zero": "passed",
+  "test_refund_rules.py::test_e2_kort_ladder_5000_3001_3000": "passed",
+  "test_refund_rules.py::test_e4_payment_type_isolation": "passed",
+  "test_refund_rules.py::test_e5_cross_day_never_reopens": "passed",
+  "test_refund_rules.py::test_e1_half_open_day_window": "passed",
+  "test_restart_reset.py::test_a17_restart_state_is_byte_identical": "passed",
+  "test_restart_reset.py::test_a16_step24_counter_continues_max_plus_1": "passed",
+  "test_restart_reset.py::test_fr14d_file_wipe_restarts_everything": "passed",
+  "test_restart_reset.py::test_a18_reset_exact_json_and_indistinguishable": "passed",
+  "test_routes.py::test_fr3_route_and_verb_matrix": "passed",
+  "test_routes.py::test_fr15_id_segment_matched_literally": "passed",
+  "test_validation_order.py::test_x1_x2_x3_order_flips": "passed",
+  "test_validation_order.py::test_fr10_precedence_chain_minimal_bodies": "passed",
+  "test_validation_order.py::test_fr10_missing_is_invalid": "passed",
+  "test_validation_order.py::test_check5_before_check6_and_equal_ts": "passed",
+  "test_validation_order.py::test_fr10_check6_last_on_populated_ledger": "passed",
+  "test_validation_order.py::test_fr6_real_calendar_battery": "passed",
+  "test_worked_example.py::test_a3_worked_example_full_replay": "passed",
+  "test_worked_example.py::test_a16_id_set_gap_free_and_unknown_ids_404": "passed"
+ },
+ "durations": {
+  "test_boot_empty.py::test_a1_factory_empty_posture": 0.11828161287121475,
+  "test_boot_empty.py::test_a2_first_sale_created_row_exact": 0.12910194299183786,
+  "test_boot_empty.py::test_fr9_extra_keys_ignored_get_never_mutates": 0.17994844005443156,
+  "test_dagsslut.py::test_a4_dagsslut_2026_03_09": 0.2852244849782437,
+  "test_dagsslut.py::test_a5_dagsslut_2026_03_10": 0.2691409320104867,
+  "test_dagsslut.py::test_a6_dagsslut_2026_03_11_and_empty_days": 0.26597028702963144,
+  "test_dagsslut.py::test_a19_dagsslut_param_contract": 0.1359257559524849,
+  "test_determinism.py::test_a20_two_fresh_databases_replay_identically": 0.4681611058767885,
+  "test_kassan.py::test_a7_kassan_after_worked_example": 0.3120743629988283,
+  "test_kassan.py::test_kassan_ladder_kontant_only": 0.17917839193250984,
+  "test_malformed.py::test_e8_belopp_ore_type_discipline": 0.1403649578569457,
+  "test_malformed.py::test_e8_ts_shape_battery": 0.15439823688939214,
+  "test_malformed.py::test_e8_non_object_bodies_check0": 0.12593986885622144,
+  "test_malformed.py::test_e10_word_case_and_nfd_battery": 0.1553596620215103,
+  "test_refund_rules.py::test_e2_ladder_4575_4576_and_net_zero": 0.13939294905867428,
+  "test_refund_rules.py::test_e2_kort_ladder_5000_3001_3000": 0.15169613505713642,
+  "test_refund_rules.py::test_e4_payment_type_isolation": 0.14082988305017352,
+  "test_refund_rules.py::test_e5_cross_day_never_reopens": 0.14212152594700456,
+  "test_refund_rules.py::test_e1_half_open_day_window": 0.14456659508869052,
+  "test_restart_reset.py::test_a17_restart_state_is_byte_identical": 0.39995183784049004,
+  "test_restart_reset.py::test_a16_step24_counter_continues_max_plus_1": 0.3862094250507653,
+  "test_restart_reset.py::test_fr14d_file_wipe_restarts_everything": 0.36305661580991,
+  "test_restart_reset.py::test_a18_reset_exact_json_and_indistinguishable": 0.47052284597884864,
+  "test_routes.py::test_fr3_route_and_verb_matrix": 0.1603619169909507,
+  "test_routes.py::test_fr15_id_segment_matched_literally": 0.1971178469248116,
+  "test_validation_order.py::test_x1_x2_x3_order_flips": 0.2546750099863857,
+  "test_validation_order.py::test_fr10_precedence_chain_minimal_bodies": 0.12133040698245168,
+  "test_validation_order.py::test_fr10_missing_is_invalid": 0.1173259619390592,
+  "test_validation_order.py::test_check5_before_check6_and_equal_ts": 0.12905065598897636,
+  "test_validation_order.py::test_fr10_check6_last_on_populated_ledger": 0.2524938149144873,
+  "test_validation_order.py::test_fr6_real_calendar_battery": 0.1494586990447715,
+  "test_worked_example.py::test_a3_worked_example_full_replay": 0.26201574911829084,
+  "test_worked_example.py::test_a16_id_set_gap_free_and_unknown_ids_404": 0.29685894295107573
+ },
+ "sandbox_report": {
+  "exit_code": 0,
+  "tests": [
+   {
+    "nodeid": "test_boot_empty.py::test_a1_factory_empty_posture",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_boot_empty.py::test_a2_first_sale_created_row_exact",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_boot_empty.py::test_fr9_extra_keys_ignored_get_never_mutates",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_dagsslut.py::test_a4_dagsslut_2026_03_09",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_dagsslut.py::test_a5_dagsslut_2026_03_10",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_dagsslut.py::test_a6_dagsslut_2026_03_11_and_empty_days",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_dagsslut.py::test_a19_dagsslut_param_contract",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_determinism.py::test_a20_two_fresh_databases_replay_identically",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_kassan.py::test_a7_kassan_after_worked_example",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_kassan.py::test_kassan_ladder_kontant_only",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_malformed.py::test_e8_belopp_ore_type_discipline",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_malformed.py::test_e8_ts_shape_battery",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_malformed.py::test_e8_non_object_bodies_check0",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_malformed.py::test_e10_word_case_and_nfd_battery",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_refund_rules.py::test_e2_ladder_4575_4576_and_net_zero",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_refund_rules.py::test_e2_kort_ladder_5000_3001_3000",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_refund_rules.py::test_e4_payment_type_isolation",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_refund_rules.py::test_e5_cross_day_never_reopens",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_refund_rules.py::test_e1_half_open_day_window",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_restart_reset.py::test_a17_restart_state_is_byte_identical",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_restart_reset.py::test_a16_step24_counter_continues_max_plus_1",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_restart_reset.py::test_fr14d_file_wipe_restarts_everything",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_restart_reset.py::test_a18_reset_exact_json_and_indistinguishable",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_routes.py::test_fr3_route_and_verb_matrix",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_routes.py::test_fr15_id_segment_matched_literally",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_validation_order.py::test_x1_x2_x3_order_flips",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_validation_order.py::test_fr10_precedence_chain_minimal_bodies",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_validation_order.py::test_fr10_missing_is_invalid",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_validation_order.py::test_check5_before_check6_and_equal_ts",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_validation_order.py::test_fr10_check6_last_on_populated_ledger",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_validation_order.py::test_fr6_real_calendar_battery",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_worked_example.py::test_a3_worked_example_full_replay",
+    "status": "passed",
+    "message": null
+   },
+   {
+    "nodeid": "test_worked_example.py::test_a16_id_set_gap_free_and_unknown_ids_404",
+    "status": "passed",
+    "message": null
+   }
+  ]
+ },
+ "sandbox_report_path": "/home/claudecode/Projekt/workflow-ab-bench/runs/scale-2026-12-18/T15-A-t2/t2-a1.report.json",
+ "raw_report": "/home/claudecode/Projekt/workflow-ab-bench/runs/scale-2026-12-18/T15-A-t2/private/t2-a1.raw.json",
+ "attempts": 1,
+ "notes": ""
+}
