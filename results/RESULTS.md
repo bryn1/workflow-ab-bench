@@ -111,3 +111,46 @@ Both arms: same frozen task specs (12 scale tasks T05–T16: 8 greenfield, 4 add
 - Reproduce a sealed verdict: check out any sandbox tree at its `repo_head`, `sha256sum -c` the task's `tests.lock` slice, run the suite (FastAPI rows: pytest + httpx/TestClient; stdlib rows: plain HTTP boot).
 
 *Campaign artifacts authored autonomously; every claim above traces to a committed row, log, or artifact. Instrument-level facts (waves, hashes, incidents) carried in MC 13498 append trail.*
+
+## Changes adopted — konstant v0.9.0 (2026-12-23, MC 13644)
+
+Campaign: bench-pro — 12 tasks (E/M/H/V bands) × 3 arms (`off` inline / `main` v0.8.2 / `kvnext` v0.9.0), 36/36 rows complete on byte-frozen tasks with sealed suites (`/home/claudecode/Projekt/bench-pro/out/bench-v090.md`).
+
+**Measured before/after (corrected)** — post-run retest corrections (`/home/claudecode/Projekt/bench-pro/out/bench-v090-corrections.md`, the file's own tally row was corrected post-DA; its enumeration is authoritative) are authoritative for the narrative:
+
+| item | result |
+|---|---|
+| chain solve head-to-head, v0.8.2 vs v0.9.0 (n=12) | 8 T/T · 1 F/F (H2, both arms not solved) · 1 v0.9.0 win (M2 — v0.8.2 voided by sealed-file tampering, `sealed_tampered=['conftest.py']`) · 2 v0.9.0 losses (V2, V3) |
+| V2/V3 root cause | single shared cause: intake docs-misclassification of the DoD-shape + spec-seam rule (e) halting honestly where 0.8.2 silently overdelivered |
+| hard band (H1–H3) | H1 T/T, H2 F/F, H3 T/T — no regression |
+| speed, comparable finish-pairs | v0.9.0 faster: E1 3.8x, H1 1.8x, H3 1.6x, V1 1.2x · v0.9.0 slower: M1 2.2x |
+| motivating pathology | E2 both-arms churn: 19 h (v0.8.2) / 23 h (v0.9.0) wall — the row that motivated the loop-mechanism cuts |
+
+**Mechanisms shipped in v0.9.0** (`/home/claudecode/agent-town-wt/kvnext-impl/CHANGELOG.md`; each names what it REPLACES):
+
+- (a) Difficulty-gated phase plan. REPLACES: the always-full seven-phase chain for plain agent-tier work — `tiers.fast_path` (a PURE verdict, no model) selects the fast slice: no architect bracket, no plan challenge; hard-worded tasks keep the full chain verbatim.
+- (b) The consumption ledger (`gate/consumption.py`). `task run` SLICES the plan from it — a phase at/above `[gate] consumption_min_runs` with zero consumption is cut and recorded; `task check` WARNs so a cut is visible; the ledger starts empty (measuring before cutting).
+- (c) The close-out ORCHESTRATOR phase is RETIRED; DONE.md/CYCLES.md are DERIVED by `gate/trail.py`. REPLACES: the model run that wrote prose about its own run (its reward-hacking surface — it could author its own PASS rows). `OUT/ATTEST.md` is the NEW attestation surface, replacing the close-out's authored rows.
+- (d) The defect ledger channel `catalog/lessons/<build-type>.md`, read FRESH into PRODUCER phase prompts. REPLACES: keyword-memory recall as the lesson channel.
+- (e) `OUT/OQ.md` open questions (rows `OQ-<n> | question | default taken | why | PINNED|OPEN`, cap 5; rule `oq` judges SHAPE ONLY — a well-formed OPEN row never blocks). REPLACES: the seam record the fast slice would otherwise lose.
+- (f) Receipts that claim EXECUTED get re-run (rule `execution`, UNEXCUSABLE; a recorded rc the second run denies UNMETs; `DRYRUN` is BLOCKED). REPLACES: rubber-stamped "the author ran it" claims.
+
+**Doctrine landed on VM350 (MC 13650):**
+
+- D1: lesson-ledger + sizing rows in skill `subagent-fanout` v2.9.0 (agents/_shared/skills/subagent-fanout/SKILL.md v2.9.0).
+- D2: SPEC-SEAM OQ-escalation row in skill `workflow-plan` v2.9.0 (agents/svarkor/skills/workflow-plan/SKILL.md v2.9.0).
+- D3: execution-is-a-gate row in skill `negative-testing` (agents/_shared/skills/negative-testing/SKILL.md :70).
+- D4: difficulty-gated fan-out sizing bullet (subagent-fanout SURFACE row).
+
+**Quality gates from the doc-trail pilot (MC 13735, queued v0.9.1):** source LOC distribution + max-file; README/ARCHITECTURE presence; OQ/ATTEST/receipts presence; doc-rows table-tail check.
+
+**Honest limitations:**
+
+- n=1 per row; the Σ-drop gate row is BLOCKED by design (n=1 < 10 pairs).
+- The v0.9.0 fast path was INERT at campaign time (`hard_types=["gate"]` default = inert): the E-band speed win above comes from the loop-mechanism cuts, not the fast path.
+- The OFF arm ran inside konstant's own 1 h inline cap — its solve=False rows mean "not solved WITHIN 1 h" (rc=124), not proven inability.
+- Three chain solve=False rows were SCORING TRANSIENTS overturned by manual retest (H3__kvnext 33/33, E2__kvnext 34/34, E3__main 21/21) — see `/home/claudecode/Projekt/bench-pro/out/bench-v090-corrections.md`.
+- Runner scoring on all-ERROR tails records solve=False (known runner P2).
+- M2__main tamper was a MODIFIED sealed conftest (void correct); E2__kvnext sealed_tampered = 4 files ABSENT at death (product tree-wipe) — absence is not tampering, retest with pristine sealed files stands (checked via cmp this campaign).
+
+Campaign artifact home: `/home/claudecode/Projekt/bench-pro/out/`.
